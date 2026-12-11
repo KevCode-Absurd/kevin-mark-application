@@ -611,27 +611,84 @@
     ]
   };
 
+  const MERCATURA = {
+    name: "Mercatura — End-to-End Video & Creative Production Pipeline",
+    repoName: "mercatura-client-starter",
+    url: "https://github.com/KevCode-Absurd/mercatura-client-starter",
+    lede: "A complete D2C creative factory built around one direct-response truth: your best ads are already written by your customers. It takes raw buyer reviews, support tickets, and post-purchase surveys all the way through audited scripts, 50-ad sprints, FFmpeg video production, static ads, 12-frame PDP images, landing pages, and automated quality gates.",
+    stack: [
+      { label: "TypeScript", lang: true },
+      { label: "Next.js 16", lang: true },
+      { label: "React 19", lang: true },
+      { label: "SQLite / Drizzle", lang: true },
+      { label: "Claude SDK", lang: false },
+      { label: "FFmpeg", lang: false },
+      { label: "Sharp", lang: false },
+      { label: "Review & Ticket Mining", lang: false },
+      { label: "50-Ad Sprints", lang: false },
+      { label: "Playwright & Vitest", lang: false }
+    ],
+    functions: [
+      {
+        num: "01",
+        who: "For Creative Strategists",
+        title: "Customer-Voice Mining (Reviews, Tickets & Surveys)",
+        text: "Syncs and cleans raw customer reviews, support tickets, and post-purchase surveys (with automatic PII redaction) to extract verified verbatim quotes — the exact words buyers used for the problem, what almost stopped them from buying, and the moment they realized it worked — auto-tagged into ranked themes and personas with facts kept strictly separate from opinion."
+      },
+      {
+        num: "02",
+        who: "For Video Editors & Strategists",
+        title: "End-to-End Video Production & 50-Ad Sprints",
+        text: "Turns mined buyer language and proven avatar-hook structures into audited Meta video ad scripts, opening hooks, on-screen text overlays, creative briefs, and FFmpeg-powered video production — including a dedicated 50-Ad Sprint workflow built for high-volume creative testing teams."
+      },
+      {
+        num: "03",
+        who: "For Graphic Designers",
+        title: "Static Ad Factory, 12-Frame PDP Sets & AI Photoshoots",
+        text: "Rebuilds static Meta ads, 12-frame product page image sets, and brand photoshoots from a tagged reference library of winning layouts — using the brand's actual products, fonts, and colors scanned straight from the storefront so designers scale output without generic AI templates."
+      },
+      {
+        num: "04",
+        who: "For Creative Directors",
+        title: "Automated Visual QA & Ad-Compliance Audit",
+        text: "Checks prompts for clarity before spending a cent on rendering, audits finished images for how the product is actually held, opened, and used, enforces brand voice and Meta ad-compliance rules, and triggers an automatic revision pass before assets ever reach review."
+      },
+      {
+        num: "05",
+        who: "For Strategists & Editors",
+        title: "Voice & Text Feedback That Becomes Permanent Rules",
+        text: "Whenever an editor or strategist corrects a script, hook, or image — by typing or leaving a quick voice note — the system saves that correction as a permanent brand rule and automatically feeds it into every future writer, planner, and checker."
+      },
+      {
+        num: "06",
+        who: "For Growth Leads & Brand Owners",
+        title: "Landing Pages, CRO, SEO & Hard Spend Caps",
+        text: "Builds brand-matched advertorials and landing pages with automated CRO, page-speed, and security checks alongside SEO and citation workflows — all protected by separate hard budget caps for text, image, and video plus pilot review gates before scaling batch runs."
+      }
+    ]
+  };
+
   const flagshipMount = document.getElementById("flagship-mount");
   if (flagshipMount) {
-    flagshipMount.innerHTML = `
+    const renderFeatured = (proj, badgeLabel) => `
       <article class="flagship-card">
         <div class="flagship-head">
           <div>
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
-              <h3>${FLAGSHIP.name}</h3>
-              <span class="tag tag-ok">Public Flagship Repo · <code>${FLAGSHIP.repoName}</code></span>
+              <h3>${proj.name}</h3>
+              <span class="tag tag-ok">${badgeLabel} · <code>${proj.repoName}</code></span>
             </div>
-            <p class="flagship-lede">${FLAGSHIP.lede}</p>
+            <p class="flagship-lede">${proj.lede}</p>
           </div>
-          <a class="btn btn-go btn-sm" href="${FLAGSHIP.url}" target="_blank" rel="noopener noreferrer">Inspect on GitHub ↗</a>
+          <a class="btn btn-go btn-sm" href="${proj.url}" target="_blank" rel="noopener noreferrer">Inspect on GitHub ↗</a>
         </div>
 
         <div class="mini-stack" aria-label="Technologies used">
-          ${FLAGSHIP.stack.map(s => `<span class="mini-pill ${s.lang ? "lang" : ""}">${s.label}</span>`).join("")}
+          ${proj.stack.map(s => `<span class="mini-pill ${s.lang ? "lang" : ""}">${s.label}</span>`).join("")}
         </div>
 
         <div class="func-grid">
-          ${FLAGSHIP.functions.map(fn => `
+          ${proj.functions.map(fn => `
             <div class="func-item">
               <div class="func-top">
                 <span class="func-num">${fn.num}</span>
@@ -644,22 +701,16 @@
         </div>
       </article>
     `;
+
+    flagshipMount.innerHTML =
+      renderFeatured(FLAGSHIP, "Public Flagship Repo") +
+      renderFeatured(MERCATURA, "Public Creative & Video Pipeline");
   }
 
   const REPOS = [
     {
-      name: "Mercatura — Customer-Voice Creative Workspace",
-      badge: "Public Repo · Customer-First Ads",
-      badgeClass: "tag-go",
-      stack: ["TypeScript", "Node.js", "Claude", "Review & Ticket Mining", "Image/Video APIs"],
-      desc: "Built around one direct-response truth: your best ads are already written by your customers. Mercatura syncs reviews, support tickets, and post-purchase surveys (with PII redaction), extracts verified verbatim quotes — the exact words buyers used for the problem, what almost stopped them from buying, and the moment they realized it worked — and auto-tags them into ranked ad concepts, scripts, overlays, landing pages, and SEO.",
-      outcome: "How it helps strategists, editors & designers: Instead of inventing generic ad ideas from scratch, your team pulls tagged, evidence-backed concepts built straight from customers' exact sentences — complete with per-channel budget caps (text, image, video) and pilot review gates before scaling batch runs.",
-      url: "https://github.com/KevCode-Absurd/mercatura-client-starter",
-      cta: "Inspect on GitHub ↗"
-    },
-    {
       name: "ecomOS Intelligence Engine",
-      badge: "Public Repo",
+      badge: "Public Repo · Playbook Engine",
       badgeClass: "",
       stack: ["Python", "Playbook Retrieval", "Brand Grounding"],
       desc: "Turns 290+ real direct-response and e-commerce growth playbooks into structured, condition-scoped decision cards that automatically update when underlying brand or store realities change.",
