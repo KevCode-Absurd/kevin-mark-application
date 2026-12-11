@@ -280,18 +280,21 @@ h1, h2, h3 {
 
 /* Hero Sprite Parade Strip */
 .sprite-parade {
-  display: flex; align-items: flex-end; gap: 10px;
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
   margin-top: 22px; padding-top: 16px;
   border-top: 2px dashed var(--line2);
 }
-.sprite-parade-list { display: flex; align-items: flex-end; gap: 8px; }
+.sprite-parade-list { display: flex; align-items: center; gap: 8px; flex: none; }
 .sp-mini {
   width: 34px; height: 34px; object-fit: contain;
   image-rendering: pixelated;
   transition: transform .18s ease;
 }
 .sp-mini:hover { transform: translateY(-5px) scale(1.1); }
-.sprite-parade-note { font-size: 13.5px; color: var(--ink2); line-height: 1.35; }
+.sprite-parade-note {
+  margin: 0; font-size: 13.5px; color: var(--ink2); line-height: 1.4;
+  flex: 1; min-width: 200px;
+}
 .sprite-parade-note b { color: var(--ink); }
 
 /* Hero Summary Card */
