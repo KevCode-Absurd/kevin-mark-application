@@ -84,7 +84,7 @@
         "<b>Decomposes every video into timestamped script beats</b> (hook, problem, reveal, social proof, offer, CTA) without letting performance bias the labels.",
         "<b>Surfaces real profit per $1 of ad spend</b> alongside campaign spend concentration and ROAS distribution."
       ],
-      tech: "Direct Meta Graph API & Ad Library ingestion at $0 LLM cost + blind Gemini multimodal video tagging."
+      tech: "Meta Graph API & Ad Library syncing at $0 LLM cost + automated multimodal video breakdown."
     },
     {
       tab: "Creative Simulator",
@@ -98,7 +98,7 @@
         "<b>Maps new creative uploads against historical winners/losers pre-spend</b> and lets teams click 'Clone DNA → Studio' to spin fresh variations from top formats.",
         "<b>Backtested honestly on 30-day walk-forward windows</b> so buyers see real accuracy, not black-box guesses."
       ],
-      tech: "Dual-space semantic + performance vector projection with deterministic walk-forward backtests."
+      tech: "Historical creative-to-performance modeling with honest 30-day walk-forward backtests."
     },
     {
       tab: "Early Signals",
@@ -215,12 +215,12 @@
     },
     {
       name: "Meta Ad Library & Research Scout",
-      short: "Blind video tagging & competitor intel",
+      short: "Winning-ad breakdown & competitor intel",
       sprite: "assets/sprites/scout.png",
-      quote: "“I watch every video ad without seeing its ROAS first — tagging hooks, pacing, offers, and script beats cleanly so hindsight never biases your creative research.”",
-      owns: "Ingests Meta Ad Library & account creative history, deduplicates every copy/carousel variant, and breaks videos into timestamped beats (hook, problem, reveal, proof, offer, CTA).",
-      helps: "Shows strategists *which* exact visual elements, hooks, and offers actually drive ROAS lift across thousands of dollars in historical spend.",
-      tools: "Meta Ad Library · Meta Graph API · Blind Gemini Multimodal Tagging · Element Regressions",
+      quote: "“I review every video ad in your account before looking at its ROAS — breaking down hooks, pacing, offers, and script beats cleanly so hindsight never biases your creative research.”",
+      owns: "Syncs Meta Ad Library & account creative history, deduplicates every copy/carousel variant, and breaks videos into timestamped beats (hook, problem, reveal, proof, offer, CTA).",
+      helps: "Shows creative strategists *which* exact visual elements, hooks, and offers actually drive profit across the account — replacing hours of manual Ad Library scrolling.",
+      tools: "Meta Ad Library · Meta Graph API · Automated Video Analysis · Element Lift Scoring",
       handsTo: ["Creative & Video Producer", "Early Signals Oracle"]
     },
     {
@@ -549,49 +549,123 @@
     `).join("");
   }
 
-  /* ---------- 8. SECTION 1: PUBLIC REPOSITORIES & SHIPPED FUNCTIONALITIES ---------- */
+  /* ---------- 8. SECTION 1: FLAGSHIP APP (6 DEEP USER-FOCUSED FUNCTIONALITIES) + COMPANION PUBLIC REPOS ---------- */
+  const FLAGSHIP = {
+    name: "D2C Ad & Operations OS",
+    repoName: "ai-blocks-ecom-os",
+    url: "https://github.com/KevCode-Absurd/ai-blocks-ecom-os",
+    lede: "An end-to-end AI system built to run alongside a D2C growth team — covering creative research, video & static production, pre-spend ad prediction, guarded Meta launches, claim compliance, and reconciled daily profit across web, desktop, and mobile.",
+    stack: [
+      { label: "Python", lang: true },
+      { label: "TypeScript", lang: true },
+      { label: "JavaScript", lang: true },
+      { label: "SQL (DuckDB)", lang: true },
+      { label: "HTML / CSS", lang: true },
+      { label: "Claude", lang: false },
+      { label: "Gemini", lang: false },
+      { label: "AI Video & Image", lang: false },
+      { label: "Meta API & CAPI", lang: false },
+      { label: "Meta Ad Library", lang: false },
+      { label: "Shopify & Klaviyo", lang: false },
+      { label: "Cloudflare Workers & R2", lang: false },
+      { label: "MCP", lang: false },
+      { label: "Slack & WhatsApp", lang: false }
+    ],
+    functions: [
+      {
+        num: "01",
+        who: "For Creative Strategists & Video Editors",
+        title: "End-to-End Video, Hook & Script Creation",
+        text: "Instead of starting from a blank page every week, strategists and editors get a guided workflow that takes an ad from first angle to finished cut: fresh 3-second opening hook packs (visual, voiceover, creator, and pattern-break), beat-by-beat scripts, on-screen text overlays, storyboards, AI avatars, and rendered video clips. Every brief exports to Google Docs in one click so editors move straight into cutting."
+      },
+      {
+        num: "02",
+        who: "For Graphic Designers & Strategists",
+        title: "Rapid Static Variations Locked to Brand Design",
+        text: "Graphic designers stop burning hours reformatting layouts or guessing which headlines to test next. The app analyzes winning formats in the account, generates fresh static concepts, headline angles, and overlay variations grounded in the brand's actual fonts, colors, and product assets, and passes approved variations straight into Meta launch packets — multiplying weekly creative volume without losing visual polish."
+      },
+      {
+        num: "03",
+        who: "For Creative Strategists & Research Teams",
+        title: "Creative Intelligence & Winning-Ad Breakdown",
+        text: "Rather than debating opinions in weekly creative reviews, the system automatically reviews every historical video and static ad in the account — breaking down its opening hook, pacing, visual beats, offer framing, and copy without hindsight bias. Strategists immediately see which specific creative traits actually lift profit, turning hours of manual Meta Ad Library digging into repeatable winning blueprints."
+      },
+      {
+        num: "04",
+        who: "For Meta Media Buyers",
+        title: "Pre-Spend Ad Prediction & Early Kill/Scale Calls",
+        text: "At high daily spend, testing blind concepts or waiting two weeks to judge a new ad wastes tens of thousands of dollars. Media buyers can upload a fresh cut or proposed campaign before spending $1 to see how closely it matches past account winners versus fast burners. Once live, early-signal models identify which Day 3–7 metrics reliably predict Day 14–28 profit so buyers cut bleeders early and scale winners days sooner."
+      },
+      {
+        num: "05",
+        who: "For Media Buyers & Brand Operators",
+        title: "Guarded Meta Launches, Profit Bidding & 1-Tap Approvals",
+        text: "Editors or buyers drop finished MP4s, statics, or a Google Drive link into Launch Studio to stage compliant, paused Meta campaigns with copy, headlines, UTMs, and landing pages pre-filled. Budget scaling curves show where extra spend prints profit versus hits diminishing returns, Profit CAPI feeds real order gross margin back to Meta's algorithm, and every live change waits for a single tap in Slack, WhatsApp, or the app — with instant undo."
+      },
+      {
+        num: "06",
+        who: "For the Brand & Leadership",
+        title: "Brand Brain Claim Guardrails & True Daily Profit",
+        text: "In high-scrutiny categories like supplements, one unapproved health claim or mismatched landing-page offer puts a $3M/month ad account at risk. A shared Brand Brain checks every script, overlay, static ad, and landing page against verified product facts and banned phrases before launch. Every morning at 9am, Shopify orders, Meta spend, COGS, shipping, refunds, and SKU stock reconcile into one clear brief so leadership catches silent profit leaks immediately."
+      }
+    ]
+  };
+
+  const flagshipMount = document.getElementById("flagship-mount");
+  if (flagshipMount) {
+    flagshipMount.innerHTML = `
+      <article class="flagship-card">
+        <div class="flagship-head">
+          <div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+              <h3>${FLAGSHIP.name}</h3>
+              <span class="tag tag-ok">Public Flagship Repo · <code>${FLAGSHIP.repoName}</code></span>
+            </div>
+            <p class="flagship-lede">${FLAGSHIP.lede}</p>
+          </div>
+          <a class="btn btn-go btn-sm" href="${FLAGSHIP.url}" target="_blank" rel="noopener noreferrer">Inspect on GitHub ↗</a>
+        </div>
+
+        <div class="mini-stack" aria-label="Technologies used">
+          ${FLAGSHIP.stack.map(s => `<span class="mini-pill ${s.lang ? "lang" : ""}">${s.label}</span>`).join("")}
+        </div>
+
+        <div class="func-grid">
+          ${FLAGSHIP.functions.map(fn => `
+            <div class="func-item">
+              <div class="func-top">
+                <span class="func-num">${fn.num}</span>
+                <span class="func-for">${fn.who}</span>
+              </div>
+              <h4>${fn.title}</h4>
+              <p>${fn.text}</p>
+            </div>
+          `).join("")}
+        </div>
+      </article>
+    `;
+  }
+
   const REPOS = [
     {
-      name: "D2C Ad & Operations OS",
-      badge: "Public Repo · Flagship",
-      badgeClass: "tag-ok",
-      desc: "Full-stack multi-agent app (Cloudflare BYOC web app, native desktop app, mobile PWA) built with Python, DuckDB, Claude, Gemini, Meta Marketing API, Meta CAPI, and Shopify MCP.",
-      bullets: [
-        "<b>Creative &amp; Video Studio:</b> 12-line 3s hook packs, 6-stage AI video pipeline (scripts, storyboards, avatars, clips), static variations, and 1-click Google Docs editor briefs.",
-        "<b>Meta Ad Library &amp; Forecasting:</b> Blind Gemini video beat-tagging, Pre-Spend Creative Vector Simulator (30-day walk-forward backtests), and Day 3–7 Early Signals.",
-        "<b>Guarded Execution &amp; Profit:</b> Drop-in Launch Studio (Drive → Meta), Brand Brain claim checks, Profit CAPI Worker, and 1-tap Slack/WhatsApp approvals."
-      ],
-      outcome: "End result: 3x faster creative &amp; video iteration, early kill/scale calls before CPA spikes, and zero-LLM daily API syncs.",
-      url: "https://github.com/KevCode-Absurd/ai-blocks-ecom-os",
-      cta: "Inspect Repo on GitHub ↗"
-    },
-    {
       name: "Mercatura Client Starter",
-      badge: "Public Repo · TypeScript",
+      badge: "Public Repo",
       badgeClass: "tag-go",
-      desc: "Per-brand isolated TypeScript workspace for D2C ad creative, landing page CRO, and SEO workflows — engineered for predictable spend and fast human review.",
-      bullets: [
-        "<b>Hard Channel Budget Caps:</b> Enforces explicit per-brand caps across text, image, and video LLM/render APIs before batch jobs execute.",
-        "<b>Pilot Review Gates:</b> Generates small pilot batches for strategist/editor sign-off before scaling full variation runs.",
-        "<b>Clean Brand Isolation:</b> Keeps product truth, assets, prompts, and outputs cleanly separated per store."
-      ],
-      outcome: "End result: Predictable AI production costs with clean strategist sign-off gates before scaling creative volume.",
+      stack: ["TypeScript", "Node.js", "Claude", "Image/Video APIs"],
+      desc: "An isolated creative, landing-page CRO, and SEO workspace built so agencies and multi-brand teams can produce ad assets safely without runaway generation bills or messy cross-brand bleed.",
+      outcome: "How it helps the team: Gives creative directors explicit per-channel budget caps (text, image, video) and small pilot review gates so strategists and designers approve quality before scaling full batch runs.",
       url: "https://github.com/KevCode-Absurd/mercatura-client-starter",
-      cta: "Inspect Repo on GitHub ↗"
+      cta: "Inspect on GitHub ↗"
     },
     {
       name: "ecomOS Intelligence Engine",
-      badge: "Public Repo · Playbook RAG",
+      badge: "Public Repo",
       badgeClass: "",
-      desc: "Grounded e-commerce knowledge engine that compiles 290+ direct-response and growth playbooks into traceable, condition-scoped decision cards.",
-      bullets: [
-        "<b>Condition-Scoped Retrieval:</b> Surfaces only the tactics that match an account's real stage, margin structure, and funnel bottleneck.",
-        "<b>Source-Change Invalidation:</b> Automatically flags and refreshes derived guidance whenever underlying brand or market playbooks change.",
-        "<b>Evidence-Backed Outputs:</b> Links every recommendation back to its source rule so media buyers and strategists can verify the logic."
-      ],
-      outcome: "End result: Replaces generic LLM marketing advice with traceable, brand-specific execution playbooks.",
+      stack: ["Python", "Playbook Retrieval", "Brand Grounding"],
+      desc: "Turns 290+ real direct-response and e-commerce growth playbooks into structured, condition-scoped decision cards that automatically update when underlying brand or store realities change.",
+      outcome: "How it helps the team: Replaces generic AI marketing fluff with traceable, store-specific recommendations tied to exact funnel bottlenecks — so strategists and media buyers can verify every single call.",
       url: "https://github.com/KevCode-Absurd/ecomOS",
-      cta: "Inspect Repo on GitHub ↗"
+      cta: "Inspect on GitHub ↗"
     }
   ];
 
@@ -603,11 +677,13 @@
           <h3>${r.name}</h3>
           <span class="tag ${r.badgeClass}">${r.badge}</span>
         </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          ${r.stack.map((st, idx) => `<span class="mini-pill ${idx === 0 ? "lang" : ""}">${st}</span>`).join("")}
+        </div>
         <p>${r.desc}</p>
-        <ul class="repo-bullets">${r.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
         <div class="repo-outcome">${r.outcome}</div>
         <div class="repo-foot">
-          <a class="btn btn-go btn-sm" href="${r.url}" target="_blank" rel="noopener noreferrer">${r.cta}</a>
+          <a class="btn btn-ghost btn-sm" href="${r.url}" target="_blank" rel="noopener noreferrer">${r.cta}</a>
         </div>
       </article>
     `).join("");

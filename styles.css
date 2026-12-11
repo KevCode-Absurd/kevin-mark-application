@@ -597,20 +597,65 @@ h1, h2, h3 {
 .edu-list b { display: block; color: var(--ink); font-family: var(--display); font-size: 15px; }
 .edu-list span { color: var(--ink2); font-size: 13.5px; }
 
-/* ---------- Section 5: Core Codebases & Stack ---------- */
-.repos-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+/* ---------- Section 1: Featured Flagship App + Companion Repos ---------- */
+.flagship-card {
+  background: var(--paper); border: 3.5px solid var(--line);
+  border-radius: 14px; padding: 26px 28px; box-shadow: 0 8px 0 var(--shadow);
+  margin-bottom: 20px;
+}
+.flagship-head {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: 16px; flex-wrap: wrap; margin-bottom: 14px;
+}
+.flagship-head h3 { font-size: clamp(22px, 2.4vw, 28px); margin-bottom: 6px; }
+.flagship-lede { margin: 0; font-size: 16px; color: var(--ink2); max-width: 72ch; }
+.mini-stack {
+  display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 22px;
+  padding-bottom: 18px; border-bottom: 2px dashed var(--line2);
+}
+.mini-pill {
+  font: 600 12px/1 var(--mono); color: var(--ink2);
+  background: var(--chip); border: 1.5px solid var(--line2);
+  padding: 5px 9px; border-radius: 6px;
+}
+.mini-pill.lang { color: var(--go); background: var(--go-soft); border-color: var(--go); }
+
+.func-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
+}
+.func-item {
+  background: var(--chip); border: 2px solid var(--line2);
+  border-radius: 12px; padding: 18px 20px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.func-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.func-num {
+  font: 700 12px/1 var(--mono); color: var(--go);
+  background: var(--paper); border: 1.5px solid var(--go);
+  padding: 3px 7px; border-radius: 5px;
+}
+.func-for {
+  font: 700 11.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .04em;
+  color: var(--green);
+}
+.func-item h4 { font-size: 18px; margin: 2px 0 0; line-height: 1.2; color: var(--ink); }
+.func-item p { margin: 0; font-size: 14.5px; color: var(--ink2); line-height: 1.58; }
+
+.repos-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .repo-card {
   background: var(--paper); border: 3px solid var(--line);
-  border-radius: 13px; padding: 20px; box-shadow: 0 6px 0 var(--shadow);
-  display: flex; flex-direction: column; gap: 10px;
+  border-radius: 13px; padding: 22px 24px; box-shadow: 0 6px 0 var(--shadow);
+  display: flex; flex-direction: column; gap: 11px;
 }
 .repo-card h3 { font-size: 20px; }
-.repo-card p { margin: 0; font-size: 14.5px; color: var(--ink2); }
+.repo-card p { margin: 0; font-size: 14.5px; color: var(--ink2); line-height: 1.58; }
 .repo-bullets { margin: 2px 0; padding-left: 17px; display: grid; gap: 7px; font-size: 14px; color: var(--ink2); }
 .repo-bullets b { color: var(--ink); }
 .repo-outcome {
   background: var(--chip); border-left: 4px solid var(--green);
-  padding: 9px 11px; border-radius: 7px; font-size: 13.5px; color: var(--ink);
+  padding: 9px 11px; border-radius: 7px; font-size: 14px; color: var(--ink);
 }
 .repo-foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
 
@@ -646,7 +691,7 @@ h1, h2, h3 {
   .party-list { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 3px solid var(--line); }
   .agent-btn { min-width: 200px; border-bottom: 0; border-right: 1.5px solid var(--line2); }
   .agent-btn[aria-selected="true"] { box-shadow: inset 0 -4px 0 var(--go); }
-  .repos-grid { grid-template-columns: 1fr; }
+  .repos-grid, .func-grid { grid-template-columns: 1fr; }
   .metrics-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
