@@ -1,14 +1,14 @@
-/* Kevin Mark D'Rozario — Interactive Application & CV
-   Tailored specifically for: AI Engineer (9-Figure Supplement Brand · ~$3M/mo Meta Spend) */
+/* Kevin Mark D'Rozario — Interactive CV
+   Space Grotesk + Plus Jakarta Sans | Real HD Agent Sprites | Live Multi-Agent Handoffs */
 
 (function () {
   "use strict";
 
-  /* ---------- 1. THEME TOGGLE (Day / Night matching useaiblocks.com/d2c/founders) ---------- */
+  /* ---------- 1. THEME TOGGLE ---------- */
   const html = document.documentElement;
   const modeBtn = document.getElementById("mode");
-  const savedTheme = (() => { try { return localStorage.getItem("km-theme"); } catch { return null; } })();
-  if (savedTheme === "night" || savedTheme === "day") html.setAttribute("data-theme", savedTheme);
+  const saved = (() => { try { return localStorage.getItem("km-theme"); } catch { return null; } })();
+  if (saved === "night" || saved === "day") html.setAttribute("data-theme", saved);
 
   modeBtn?.addEventListener("click", () => {
     const next = html.getAttribute("data-theme") === "night" ? "day" : "night";
@@ -16,25 +16,14 @@
     try { localStorage.setItem("km-theme", next); } catch {}
   });
 
-  /* ---------- 2. SCROLL PROGRESS & ACTIVE NAV ---------- */
+  /* ---------- 2. SCROLL PROGRESS ---------- */
   const prog = document.getElementById("scroll-progress");
-  const navLinks = Array.from(document.querySelectorAll(".nav a"));
-  const sections = navLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
-
-  function onScroll() {
+  window.addEventListener("scroll", () => {
     const h = document.documentElement.scrollHeight - window.innerHeight;
     if (prog && h > 0) prog.style.width = Math.min(100, Math.max(0, (window.scrollY / h) * 100)) + "%";
-    const y = window.scrollY + 140;
-    let activeId = "";
-    for (const s of sections) {
-      if (s.offsetTop <= y) activeId = "#" + s.id;
-    }
-    navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === activeId));
-  }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  }, { passive: true });
 
-  /* ---------- 3. COPY EMAIL & PRINT PDF ---------- */
+  /* ---------- 3. COPY EMAIL & PRINT ---------- */
   const toastEl = document.getElementById("toast");
   let toastTimer;
   function showToast(msg) {
@@ -46,886 +35,502 @@
   }
   async function copyEmail() {
     const email = "kevinmark7498@gmail.com";
-    try {
-      await navigator.clipboard.writeText(email);
-      showToast("Copied: " + email);
-    } catch {
-      showToast("Email: " + email);
-    }
+    try { await navigator.clipboard.writeText(email); showToast("Copied: " + email); }
+    catch { showToast("Email: " + email); }
   }
   document.getElementById("copy-email-hero")?.addEventListener("click", copyEmail);
   document.getElementById("copy-email-foot")?.addEventListener("click", copyEmail);
   document.getElementById("print-btn")?.addEventListener("click", () => window.print());
 
-  /* ---------- 4. SECTION 1: ROLE-FIT INTERACTIVE MATRIX (Mapped 1-to-1 to Job Post) ---------- */
-  const FIT_ITEMS = [
-    {
-      id: "creative-tools",
-      tab: "Video, Scripts, Overlays & Variations",
-      quote: "“Build the tools that power our ads: video generation, scripts, overlays, creative variations and workflow automations, side by side with our strategists and editors.”",
-      bullets: [
-        "<b>Built end-to-end ad creation systems:</b> Shipped Creative Studio & Creative Desk inside <i>AI Blocks D2C Town</i> plus a standalone <i>Creative Engine</i> that turns real customer reviews and winning account history into ready-to-shoot video scripts, hook/overlay variations, static concepts, and 6-stage AI video prototypes.",
-        "<b>Designed for strategists &amp; editors, not engineers:</b> Generates 18 data-backed test concepts at a time, exports structured designer/editor briefs to Google Docs in 1 click, and learns directly from editor feedback (typed or voice corrections turn into persistent brand rules).",
-        "<b>Built-in supplement claim safety:</b> Every script, headline, and overlay passes through a shared Brand Brain checker so unverified claims or Meta health-policy triggers never reach an ad account."
-      ],
-      metrics: [
-        { label: "Creative Outputs Automated", value: "Hooks · Scripts · Overlays · Video · Statics" },
-        { label: "Feedback Loop", value: "Editor Notes → Permanent Rules" },
-        { label: "Live Proof", value: "D2C Town + Creative Engine" }
-      ]
-    },
-    {
-      id: "meta-testing",
-      tab: "Meta Ads Research & Testing",
-      quote: "“You understand how ads are researched, made and tested on Meta — bonus if you've used Meta Ad Library and AI video tools.”",
-      bullets: [
-        "<b>Lived inside Meta Ads Manager for 4+ years:</b> Managed 1,000+ campaigns and ₹3 Cr+ in Meta spend, scaling D2C brands 700% to 1,400%, lifting ROAS 4x → 6x, and cutting CPA by 60%+.",
-        "<b>Unbiased video &amp; Ad Library intelligence:</b> Built an automated creative library &amp; blind multimodal video analyzer that breaks every video into timestamped beats (3s hook, problem, reveal, social proof, offer, CTA), maps competitor/account offers, and quantifies which creative traits actually lift profit.",
-        "<b>Kill losers early, scale winners faster:</b> Built Early Signals (identifying Day 3–7 predictors of Day 14–28 ROAS/POAS) and a pre-spend Creative Vector Simulator to score new concepts before spending $1."
-      ],
-      metrics: [
-        { label: "Hands-On Meta Track Record", value: "1,000+ Campaigns · $5M+ Sales" },
-        { label: "Early Decision Window", value: "Day 3–7 Winner / Burner Flags" },
-        { label: "Bonus Match", value: "Meta Ad Library + AI Video Tools ✓" }
-      ]
-    },
-    {
-      id: "shopify-ecom",
-      tab: "Shopify & E-Com Economics",
-      quote: "“You know Shopify and e-com basics — and ship things that move the numbers.”",
-      bullets: [
-        "<b>Operated real D2C stores &amp; P&amp;Ls:</b> Consulted 10+ Shopify and WooCommerce brands (lifting site CVR +50%, AOV +62%, and repeat buyer rate from 10% → 30%) and ran my own physical D2C product brand (Peach Bucket) end-to-end at 15% net margin.",
-        "<b>True contribution profit over vanity ROAS:</b> Built Profit CAPI and unit-economics models accounting for COGS, shipping, returns, payment fees, and 30/60/90-day repeat cohorts — essential for a 9-figure supplement brand running subscription/refill economics.",
-        "<b>Full-funnel fluency:</b> Hands-on with Shopify, Klaviyo, Triple Whale, Thoughtmetrics, Metabase, GA4, Meta Pixel/CAPI, landing page CRO, and inventory-aware ad pacing (pausing ads automatically when hero SKUs run low)."
-      ],
-      metrics: [
-        { label: "Retention & Margin Lift", value: "10% → 30% Repeat · +10% Margin" },
-        { label: "Store & AOV Impact", value: "+50% CVR · +62% AOV" },
-        { label: "E-Com Stack", value: "Shopify · Klaviyo · Meta CAPI · GA4" }
-      ]
-    },
-    {
-      id: "ai-apps-agents",
-      tab: "AI Apps, Agents & Automations",
-      quote: "“Real experience building AI apps, agents or automations — strong with code, APIs, LLMs and integrations (Claude or similar).”",
-      bullets: [
-        "<b>Shipped real production AI systems, not toy prompts:</b> Built <i>AI Blocks D2C Town</i> (web/cloud BYOC + desktop + mobile PWA), <i>AI Blocks</i> (~5,500 workflows + live public MCP server), <i>Creative Engine</i>, <i>Moonshot OS</i>, and a 30-person enterprise AI agent at Accenture for EMEA &amp; Americas leadership.",
-        "<b>Deep API &amp; multi-LLM mastery:</b> Daily builder with Claude, Gemini, OpenAI, and DeepSeek alongside Meta Marketing API, Meta CAPI, Shopify, Klaviyo, Google Ads, GA4, Google Docs, Slack, and WhatsApp webhooks.",
-        "<b>Smart token economics:</b> Automated data syncs and financial math run in clean code at $0 LLM cost — reserving AI models strictly for creative synthesis, video understanding, scripting, and strategic diagnosis."
-      ],
-      metrics: [
-        { label: "Production Surfaces", value: "Cloud Web · Desktop · PWA · MCP" },
-        { label: "LLM & API Stack", value: "Claude · Gemini · Meta · Shopify" },
-        { label: "Enterprise Proof", value: "Accenture 30-Person AI Agent" }
-      ]
-    },
-    {
-      id: "ship-fast-roi",
-      tab: "Ownership, Speed & Guardrails",
-      quote: "“Fully remote, open worldwide. If you join, work hard and ship things that move the numbers, you WILL be rewarded.”",
-      bullets: [
-        "<b>Built to move numbers, not admire code:</b> Left Accenture consulting specifically to go all-in on high-velocity Agentic AI for performance marketing. I think in CPA, thumbstop rate, hold rate, contribution margin, and payback window.",
-        "<b>Safe at $3M/mo scale:</b> At $100K/day ad spend, one hallucinated number or rogue budget edit is expensive. Every system I ship enforces hard code guardrails, human 1-tap approval gates (Slack/WhatsApp), walk-forward backtests, and reversible audit trails.",
-        "<b>Proven solo &amp; team velocity:</b> Equally comfortable sitting next to a creative strategist to ship an internal script/overlay tool in 48 hours or architecting a shared multi-brand platform with engineers."
-      ],
-      metrics: [
-        { label: "Quantitative Rigor", value: "XAT 99.997%ile · CFA L2 · XLRI MBA" },
-        { label: "Safety at $100K/day", value: "Code Math + 1-Tap Approvals" },
-        { label: "Availability", value: "Immediate · Fully Remote" }
-      ]
-    }
-  ];
-
-  const fitTabsEl = document.getElementById("fit-tabs");
-  const fitPanelEl = document.getElementById("fit-panel");
-  let activeFit = 0;
-
-  function renderFit() {
-    if (!fitTabsEl || !fitPanelEl) return;
-    fitTabsEl.innerHTML = FIT_ITEMS.map((item, i) => `
-      <button class="quest" role="tab" aria-selected="${i === activeFit}" data-idx="${i}">${item.tab}</button>
-    `).join("");
-
-    const cur = FIT_ITEMS[activeFit];
-    fitPanelEl.innerHTML = `
-      <div>
-        <p class="fit-quote">${cur.quote}</p>
-        <ul class="fit-bullets">
-          ${cur.bullets.map(b => `<li>${b}</li>`).join("")}
-        </ul>
-      </div>
-      <div class="fit-side">
-        <h4>Verified Proof Points</h4>
-        ${cur.metrics.map(m => `
-          <div class="fit-metric-box">
-            <small>${m.label}</small>
-            <strong>${m.value}</strong>
-          </div>
-        `).join("")}
-      </div>
-      <span class="dlg-arrow" aria-hidden="true">▼</span>
-    `;
-
-    fitTabsEl.querySelectorAll("button").forEach(btn => {
-      btn.addEventListener("click", () => {
-        activeFit = Number(btn.dataset.idx);
-        renderFit();
-      });
-    });
-  }
-  renderFit();
-
-  /* ---------- 5. SECTION 2: REAL D2C & CLIENT CASE STUDIES ---------- */
-  const CASES = [
-    {
-      cats: ["d2c", "efficiency"],
-      title: "Gehna — Fine Gold Jewellery (D2C)",
-      stat: "1,400% Growth",
-      sub: "2021–2024 (Meta Ads) · 2026 (Live Production AI Client)",
-      points: [
-        "<b>Scaled monthly revenue from ₹5L to ₹70L–₹80L/mo</b> (467% annualized growth) running end-to-end Facebook &amp; Instagram performance marketing.",
-        "<b>Lifted AOV +62% (₹12,000 → ₹19,450)</b> by systematically testing which creative hooks, angles, and bundle offers high-intent buyers responded to.",
-        "<b>Expanded monthly orders 13x (42 → 551/mo; 8,000+ orders)</b> — and later deployed AI Blocks D2C Town &amp; Moonshot OS live on the brand."
-      ],
-      tags: ["Meta Ads Scale", "Creative & Offer Testing", "Live AI Client"]
-    },
-    {
-      cats: ["d2c", "efficiency"],
-      title: "Oceedee — Women's Apparel (D2C)",
-      stat: "700% Growth",
-      sub: "2020–2023 · Meta Acquisition + Repeat Retention",
-      points: [
-        "<b>Scaled monthly revenue from ₹5L to ₹35L/mo</b> (233% annualized growth) via full-funnel Meta creative and campaign restructuring.",
-        "<b>Tripled returning customer rate (10% → 30%)</b>, directly lifting net profit margins by <b>+10%</b>.",
-        "<b>Paired paid acquisition with Klaviyo retention &amp; storefront CRO</b> so first-time buyers converted into high-LTV repeat customers."
-      ],
-      tags: ["D2C Apparel", "3x Repeat Rate", "+10% Margin"]
-    },
-    {
-      cats: ["efficiency", "d2c"],
-      title: "10+ E-Commerce Brands — Efficiency & CRO",
-      stat: "4x → 6x ROAS",
-      sub: "Brandslane & Xperuse · $5M+ Sales · 1,000+ Campaigns",
-      points: [
-        "<b>Doubled online sales for 10+ e-commerce brands in &lt;6 months</b> while managing ₹3 Cr+ in Meta spend and reaching 600M+ unique accounts.",
-        "<b>Cut CPLPV by 76% (₹17 → ₹4), Cost per ATC by 40% (₹295 → ₹183), and CPC/CPA by 60%+</b> through relentless creative iteration and funnel cleanup.",
-        "<b>Lifted D2C website conversion rate by +50%</b>, drove 12M+ site visits, 30,000+ orders, and 320K+ offline store visits."
-      ],
-      tags: ["Shopify & Woo CRO", "-60% CPA", "+50% Site CVR"]
-    },
-    {
-      cats: ["efficiency"],
-      title: "Save My Exams — UK EdTech (15M+ MAU)",
-      stat: "15M+ Monthly Users",
-      sub: "2021 · High-Traffic Subscription Account Architecture",
-      points: [
-        "<b>Designed and structured the Meta Ads account for scale</b> across a massive UK subscription audience exceeding 15 million monthly active users.",
-        "<b>Built clean campaign taxonomy, pixel/tracking hygiene, and testing lanes</b> so paid creative tests could scale cleanly without audience overlap."
-      ],
-      tags: ["Subscription Scale", "UK Market", "Account Architecture"]
-    },
-    {
-      cats: ["efficiency"],
-      title: "SendMails — B2B SaaS Growth",
-      stat: "+233% in 4 Mos",
-      sub: "2024 · Rapid Direct-Response Acquisition",
-      points: [
-        "<b>Grew monthly revenue from ₹3L to ₹7L/mo in 4 months</b> (707% annualized growth rate) through tightly targeted Meta creative &amp; offer campaigns."
-      ],
-      tags: ["Direct Response", "Rapid Iteration", "Paid Social"]
-    },
-    {
-      cats: ["d2c"],
-      title: "Peach Bucket — Own Physical D2C Brand",
-      stat: "15% Net Margin",
-      sub: "2022 · Founder & Operator End-to-End",
-      points: [
-        "<b>Validated and scaled a physical childproofing product from zero</b> using content marketing and lean Meta ad experiments across 100+ profitable orders.",
-        "<b>Owned every link in the chain:</b> raw material sourcing, landing pages, Meta ads, fulfillment, cash flow, and customer support."
-      ],
-      tags: ["Founder P&L", "Physical D2C", "End-to-End Ops"]
-    },
-    {
-      cats: ["ai"],
-      title: "Accenture — Enterprise Data Products AI Agent",
-      stat: "30-Person AI Team",
-      sub: "May–Oct 2026 · Technology Consulting Analyst",
-      points: [
-        "<b>Shipped a production AI agent</b> delivering automated market &amp; commercial insights to Accenture leadership across <b>EMEA and Americas</b>.",
-        "<b>Owned stakeholder requirements and authored the complete end-to-end system design document</b> bridging business leaders and engineering."
-      ],
-      tags: ["Production AI Agent", "System Design", "EMEA & Americas"]
-    },
-    {
-      cats: ["ai", "efficiency"],
-      title: "Ola Electric — Roadster Launch GTM & Creators",
-      stat: "₹1–2 Cr · 60+ Creators",
-      sub: "Summer Internship (Grade: A) · Data-Driven Creator Spend",
-      points: [
-        "<b>Allocated ₹1–2 Cr across 60+ video creators</b> using a quantitative CPV and engagement scoring model to maximize efficient reach.",
-        "<b>Rolled out a 100-city launch tiering model</b> and centralized compliance tracking across <b>1,175+ retail stores</b>."
-      ],
-      tags: ["Creator Spend Model", "Video & CPV Analytics", "1,175+ Stores"]
-    }
-  ];
-
-  const casesGridEl = document.getElementById("cases-grid");
-  const caseFilterBtns = Array.from(document.querySelectorAll("#case-filters button"));
-  let activeCaseFilter = "all";
-
-  function renderCases() {
-    if (!casesGridEl) return;
-    const list = activeCaseFilter === "all" ? CASES : CASES.filter(c => c.cats.includes(activeCaseFilter));
-    casesGridEl.innerHTML = list.map(c => `
-      <article class="frame-lite case-card">
-        <div class="case-top">
-          <div>
-            <h3>${c.title}</h3>
-            <p class="case-sub">${c.sub}</p>
-          </div>
-          <span class="case-stat">${c.stat}</span>
-        </div>
-        <ul>${c.points.map(p => `<li>${p}</li>`).join("")}</ul>
-        <div class="case-tags">${c.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
-      </article>
-    `).join("");
-  }
-  caseFilterBtns.forEach(btn => {
-    btn.addEventListener("click", () => {
-      activeCaseFilter = btn.dataset.filter;
-      caseFilterBtns.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
-      renderCases();
-    });
-  });
-  renderCases();
-
-  /* ---------- 6. SECTION 3: INSIDE THE APP WORKBENCH (Real Screenshots) ---------- */
+  /* ---------- 4. SECTION 1: 8 VERIFIED, DATA-RICH APP SCREENS ---------- */
   const SCREENS = [
     {
-      id: "creative-video",
-      cat: "creative",
-      catLabel: "Creative Strategist & Editor",
-      title: "Video Scripts & 6-Stage AI Video Pipeline",
-      url: "D2C Town · Creative Desk → Video Studio",
+      tab: "Video & Hooks",
+      role: "For Strategists & Editors",
+      title: "6-Stage AI Video & Hook Pack Studio",
+      url: "Creative Studio → Video Ads & Hook Packs",
       img: "assets/shots/creative-video.webp",
-      pain: "Editors waste hours guessing which hooks to cut next, while raw AI video prompts drift off-brand or violate Meta ad claims.",
+      pain: "Editors lose hours staring at blank briefs while high-spend Meta accounts need fresh 3-second hooks, scripts, overlays, and video variations every week.",
       outcomes: [
-        "<b>Decomposes winning historical videos</b> into exact timestamped beats (3s hook, problem, reveal, social proof, offer, CTA) without hindsight bias.",
-        "<b>Turns winning patterns into fresh scripts, text overlays, and 6-stage video prototypes</b> with custom creator/avatar references.",
-        "<b>Exports designer- &amp; editor-ready briefs to Google Docs in 1 click</b>, keeping strategists and editors moving fast in sync."
+        "<b>Generates 12 opening hooks at once</b> split across visual, voiceover, creator, and pattern-break styles grounded in real brand files.",
+        "<b>Runs a 6-stage video ad pipeline</b> from script and beat-by-beat storyboard to AI avatars and rendered video clips — or lets editors paste their own script.",
+        "<b>Exports structured editor briefs to Google Docs in 1 click</b> so strategists and editors move from idea to cut in minutes."
       ],
-      tech: "Powered by multimodal video analysis, Brand Brain claim verification, and configurable Claude/Gemini generation."
+      tech: "Claude + Gemini video scripting, avatar references, Brand Brain claim checks, and Google Docs export."
     },
     {
-      id: "creative-static",
-      cat: "creative",
-      catLabel: "Creative Strategist & Editor",
-      title: "Static Ads Studio & Rapid Variations",
-      url: "D2C Town · Creative Desk → Static Studio",
-      img: "assets/shots/creative-static.webp",
-      pain: "Producing dozens of scroll-stopping static variations, headline tests, and offer callouts every week bottlenecks design teams.",
-      outcomes: [
-        "<b>Generates 18 diverse, data-backed creative test concepts</b> mapped to funnel stage, angle, and landing page routing.",
-        "<b>Renders on-brand static ad variations</b> using your brand's real fonts, colors, products, and proven high-converting layouts.",
-        "<b>Drops finished creatives straight into Launch Studio</b> with all strategy context and destination URLs pre-loaded."
-      ],
-      tech: "Backed by element-level ROAS lift regressions, copy deduplication, and Brand Brain visual rules."
-    },
-    {
-      id: "brandbrain",
-      cat: "creative",
-      catLabel: "Creative Strategist & Editor",
-      title: "Shared Brand Brain & Claim Guardrails",
-      url: "D2C Town · Brand Brain",
-      img: "assets/shots/brandbrain.webp",
-      pain: "In supplements and D2C, one unapproved medical claim, wrong discount, or off-tone script can get an ad account restricted.",
-      outcomes: [
-        "<b>Centralizes verified product facts, approved claims, banned phrases, offers, and brand voice</b> in one living source of truth.",
-        "<b>Automatically fact-checks every AI-written ad script, overlay, landing page, and email</b> before a strategist even reviews it.",
-        "<b>Flags cross-channel contradictions</b> whenever an ad promises an offer that the landing page doesn't match."
-      ],
-      tech: "Grounded fact-checker + Coherence Loop cross-referencing ads, landing pages, and retention drafts."
-    },
-    {
-      id: "simulator",
-      cat: "buyer",
-      catLabel: "Media Buyer",
-      title: "Pre-Spend Creative Simulator",
-      url: "D2C Town · Growth Lab → Creative Simulator",
-      img: "assets/shots/simulator.webp",
-      pain: "At $3M/mo spend, launching blind creative tests burns tens of thousands of dollars before you discover a concept looks just like past losers.",
-      outcomes: [
-        "<b>Maps new ad uploads against your account's historical winners and burners</b> before spending $1 on Meta.",
-        "<b>Predicts expected hold-up vs. fast fatigue</b> by pairing creative traits (hook, pacing, script, copy) with real past scaling curves.",
-        "<b>Validated with honest 30-day walk-forward backtests</b> so buyers see real predictive accuracy, not black-box guesses."
-      ],
-      tech: "Dual-space semantic + performance projection with deterministic walk-forward backtesting."
-    },
-    {
-      id: "oracle",
-      cat: "buyer",
-      catLabel: "Media Buyer",
-      title: "Oracle Early Signals (Day 3–7 Kill/Scale)",
-      url: "D2C Town · Oracle → Early Signals",
-      img: "assets/shots/oracle.webp",
-      pain: "Waiting 14–28 days to know if a new ad will hold profitable ROAS wastes budget on bleeders and delays scaling breakout winners.",
-      outcomes: [
-        "<b>Learns which first 3-, 5-, or 7-day numbers</b> (thumbstop, watch depth, CTR, ATC cost) actually predict later profit in your specific account.",
-        "<b>Surfaces clear green-light vs. red-flag calls on brand-new ads</b> so media buyers cut waste early and feed winners sooner.",
-        "<b>Separates true statistical signal from noisy 1-day fluctuations</b> using cross-validated scoring."
-      ],
-      tech: "Pure statistical modeling (5-fold cross-validation, weighted regressions, quartile thresholds) — zero LLM guesswork."
-    },
-    {
-      id: "budget",
-      cat: "buyer",
-      catLabel: "Media Buyer",
-      title: "Budget Response & Scaling Curves",
-      url: "D2C Town · Meta Ads → Budget Curves",
-      img: "assets/shots/budget.webp",
-      pain: "Pushing budget 30% higher on a campaign past its saturation point destroys blended efficiency across the whole account.",
-      outcomes: [
-        "<b>Shows exact diminishing-returns curves per campaign</b> so buyers know where the next $10K/day prints profit vs. hits a wall.",
-        "<b>Pairs spend elasticity with Meta Value Rules &amp; weekly ranked moves</b> so budget shifts happen systematically, not emotionally.",
-        "<b>Protects account stability</b> with automatic guardrails that block scale-ups whenever tracking or margin degrades."
-      ],
-      tech: "Deterministic elasticity curves computed directly on store-reconciled warehouse data."
-    },
-    {
-      id: "ads",
-      cat: "buyer",
-      catLabel: "Media Buyer",
-      title: "Meta Ads Manager & Profit-by-Ad (POAS)",
-      url: "D2C Town · Meta Ads → Profit by Ad",
-      img: "assets/shots/ads.webp",
-      pain: "Meta's native dashboard optimizes for attributed revenue — hiding which ads push low-margin promos or high-refund bundles.",
-      outcomes: [
-        "<b>Ranks every active ad by real gross profit after COGS, shipping, and returns (POAS)</b> instead of inflated platform ROAS.",
-        "<b>Combines live intraday pacing with weekly kill/scale action lists</b> and full decision replay.",
-        "<b>Syncs Meta &amp; Shopify data directly via code at $0 LLM token cost</b> every two hours."
-      ],
-      tech: "Direct Meta Graph API &amp; zero-LLM remote MCP connectors into one reconciled DuckDB warehouse."
-    },
-    {
-      id: "capi",
-      cat: "buyer",
-      catLabel: "Media Buyer",
-      title: "Profit CAPI — Train Meta on Real Margin",
-      url: "D2C Town · Meta Ops → Profit CAPI",
-      img: "assets/shots/capi.webp",
-      pain: "Standard Meta pixels optimize for top-line order value, pushing spend toward heavy-discount buyers instead of profitable customers.",
-      outcomes: [
-        "<b>Streams real confirmed order gross profit (<code>AIB_GrossProfit</code>) straight to Meta Conversions API</b> via a dedicated Cloudflare Edge Worker.",
-        "<b>Separates new-customer profit (<code>AIB_GrossProfit_NewCustomer</code>)</b> so Meta learns which prospects generate real first-order margin.",
-        "<b>Never touches the store's native <code>Purchase</code> pixel</b> — zero risk to existing campaigns."
-      ],
-      tech: "Cloudflare Worker + Shopify order-paid webhooks with fixed deduplication IDs and automated parity tests."
-    },
-    {
-      id: "launch",
-      cat: "buyer",
-      catLabel: "Media Buyer",
-      title: "Guarded Launch Studio",
-      url: "D2C Town · Meta Ads → Launch Studio",
+      tab: "Autonomous Launch",
+      role: "For Editors & Media Buyers",
+      title: "Drop-In Launch Studio (Drive → Meta)",
+      url: "Meta Ads → Launch Studio",
       img: "assets/shots/launch.webp",
-      pain: "Launching 20–50 creative variations a week manually in Ads Manager causes naming mistakes, broken UTMs, and wrong destination links.",
+      pain: "Turning finished editor cuts into properly structured Meta test campaigns with clean copy variations, headlines, UTMs, and landing pages is slow and error-prone.",
       outcomes: [
-        "<b>Pre-loads finished creatives, copy, UTMs, and landing page routing</b> straight from Creative Studio into clean launch tickets.",
-        "<b>Enforces consistent naming conventions, budgets, and safety checks</b> before anything touches Ads Manager.",
-        "<b>Waits in a human approval queue</b> — nothing ever goes live without an explicit sign-off."
+        "<b>Drop finished MP4s/statics or paste a Google Drive link</b> to auto-generate 5 primary copy variations, 5 headlines, naming conventions, and landing-page routing.",
+        "<b>Supports voice or text instructions</b> (e.g. 'use ABO, start with 5% budget, push gross profit/order') while locking Meta enhancements OFF when desired.",
+        "<b>Stages compliant paused campaigns</b> ready for human review before spending $1."
       ],
-      tech: "Structured launch defaults, pre-flight compliance gates, and reversible audit ledger."
+      tech: "Gemini vision & voice + Claude copywriting + Meta MCP with pre-flight naming and tracking checks."
     },
     {
-      id: "profit",
-      cat: "founder",
-      catLabel: "Founder & Unit Economics",
-      title: "Founder True Profit, MER & Cash",
-      url: "D2C Town · Founder → Profit & Cash",
+      tab: "Ad Library Intel",
+      role: "For Research & Strategy",
+      title: "Synced Meta Ad Library & Hook/Hold Analytics",
+      url: "Meta Ads → Ad Library & Deep Dive",
+      img: "assets/shots/ads.webp",
+      pain: "Native Ads Manager buries creative insights across disconnected columns, hiding which visual formats, hooks, and offers actually drive profit per dollar spent.",
+      outcomes: [
+        "<b>Browses synced Meta ads with visual previews, hook/hold metrics, and unbiased creative tags</b> — built for fast creative research.",
+        "<b>Decomposes every video into timestamped script beats</b> (hook, problem, reveal, social proof, offer, CTA) without letting performance bias the labels.",
+        "<b>Surfaces real profit per $1 of ad spend</b> alongside campaign spend concentration and ROAS distribution."
+      ],
+      tech: "Direct Meta Graph API & Ad Library ingestion at $0 LLM cost + blind Gemini multimodal video tagging."
+    },
+    {
+      tab: "Creative Simulator",
+      role: "For Media Buyers & Strategists",
+      title: "Pre-Spend Creative Vector Simulator",
+      url: "Intelligence → Creative Simulator",
+      img: "assets/shots/simulator.webp",
+      pain: "At $3M/mo spend, launching creative concepts that resemble past burners wastes tens of thousands before you catch the pattern.",
+      outcomes: [
+        "<b>Separates evergreen winners from fast burners</b> across your historical creative universe and highlights hidden high-ROAS gems to scale next.",
+        "<b>Maps new creative uploads against historical winners/losers pre-spend</b> and lets teams click 'Clone DNA → Studio' to spin fresh variations from top formats.",
+        "<b>Backtested honestly on 30-day walk-forward windows</b> so buyers see real accuracy, not black-box guesses."
+      ],
+      tech: "Dual-space semantic + performance vector projection with deterministic walk-forward backtests."
+    },
+    {
+      tab: "Early Signals",
+      role: "For Media Buyers",
+      title: "Oracle Forecasts & Early Kill/Scale Signals",
+      url: "Intelligence → Oracle Forecasts",
+      img: "assets/shots/oracle.webp",
+      pain: "Waiting two weeks to judge a new ad bleeds budget on losers and delays scaling breakout winners at $100K/day.",
+      outcomes: [
+        "<b>Forecasts 7-, 14-, and 30-day spend, revenue, ROAS, and gross profit after ads</b> with explicit likely ranges per campaign.",
+        "<b>Learns which Day 3–7 early metrics</b> (thumbstop, watch depth, CTR, ATC cost) actually predict Day 14–28 profit in your account.",
+        "<b>Labels confidence transparently</b> ('Measured' vs. 'Borrowed') so buyers know when to trust a signal."
+      ],
+      tech: "Cross-validated statistical modeling in Python — zero LLM math hallucinations."
+    },
+    {
+      tab: "Profit & POAS",
+      role: "For Growth & Leadership",
+      title: "True Campaign Profit (POAS) vs. Break-Even",
+      url: "Intelligence → Profit & P&L",
       img: "assets/shots/profit.webp",
-      pain: "Sales live in Shopify, spend in Meta/Google, and COGS in spreadsheets — leaving leadership unsure whether yesterday actually made money.",
+      pain: "Platform ROAS hides COGS, discounts, shipping, payment fees, and refunds — making high-discount ads look profitable while draining cash.",
       outcomes: [
-        "<b>Answers one question every morning at 9am:</b> how much real money the business kept from every $100 in sales after COGS, ads, shipping, and fees.",
-        "<b>Tracks 30/60/90-day repeat buyer cohorts and SKU-level stockout risk</b> so ad spend never pushes out-of-stock products.",
-        "<b>Reconciles all channels to real store orders</b> — numbers match across every screen."
+        "<b>Reconciles Meta spend directly against Shopify orders and SKU costs</b> to show exact profit after ads per campaign.",
+        "<b>Visualizes every campaign against break-even ROAS</b> with 7-day daily trend bars so bleeders jump out immediately.",
+        "<b>Pairs with a Profit CAPI Edge Worker</b> that sends real order gross profit back to Meta without touching your native Purchase pixel."
       ],
-      tech: "Deterministic Python/DuckDB ledger with automated daily settlement and cross-screen consistency checks."
+      tech: "Reconciled Shopify + Meta warehouse + Cloudflare Profit CAPI worker."
     },
     {
-      id: "lp-builder",
-      cat: "founder",
-      catLabel: "Founder & Unit Economics",
-      title: "Landing Pages, CRO & Speed Diagnostics",
-      url: "D2C Town · Landing Pages & CRO",
-      img: "assets/shots/lp-builder.webp",
-      pain: "Great ads fail when traffic lands on slow pages or product pages that don't continue the hook and offer promised in the video.",
-      outcomes: [
-        "<b>Builds brand-matched advertorials and Shopify landing pages</b> aligned directly to winning ad angles.",
-        "<b>Runs automated CRO &amp; speed audits</b> to plug conversion leaks — the exact discipline that lifted client website CVR by +50%.",
-        "<b>Pairs landing pages with Open-SEO &amp; AI Answer-Engine (AEO/GEO) tracking</b> to capture organic demand created by paid Meta spend."
-      ],
-      tech: "Brand-grounded HTML/Shopify generator, CRO auditor, and AI search query board."
-    },
-    {
-      id: "approvals",
-      cat: "ops",
-      catLabel: "Always-On Ops & Cloud",
-      title: "1-Tap Approvals (Console, Slack & WhatsApp)",
-      url: "D2C Town · Board → Approvals",
-      img: "assets/shots/approvals.webp",
-      pain: "Teams either don't trust autonomous AI agents with live ad spend, or drown in noisy alerts across five tools.",
-      outcomes: [
-        "<b>Turns noisy overnight findings into one calm, priority-ranked morning list</b> sorted by dollars at stake.",
-        "<b>Lets operators approve or reject changes in 1 tap</b> directly from Slack, WhatsApp, or the console.",
-        "<b>Records an immutable audit trail with instant undo</b> for every approved action."
-      ],
-      tech: "Cryptographically verified Slack &amp; WhatsApp webhooks, hard safety gates, and hash-chained logs."
-    },
-    {
-      id: "agent-os",
-      cat: "ops",
-      catLabel: "Always-On Ops & Cloud",
-      title: "Always-On Multi-Agent Control Center",
-      url: "D2C Town · Control Center & Agent Board",
-      img: "assets/shots/agent-os.webp",
-      pain: "AI workflows break silently when API tokens expire, data syncs lag, or model providers hit rate limits.",
-      outcomes: [
-        "<b>Monitors all connected tools, encrypted OAuth vaults, scheduled rounds, and specialist agents</b> from one zero-CLI screen.",
-        "<b>Deploys locally, as a native desktop app, or in your own Cloudflare account</b> (~$5–$7/mo) with private encrypted storage.",
-        "<b>Routes tasks to the right LLM</b> (Claude, Gemini, OpenAI, DeepSeek) while keeping data syncs at $0 LLM cost."
-      ],
-      tech: "Zero-CLI control plane, encrypted R2 OAuth vault, multi-model routing, and automated eval release gates."
-    },
-    {
-      id: "town",
-      cat: "ops",
-      catLabel: "Always-On Ops & Cloud",
-      title: "The Town — One View of the Entire Brand",
-      url: "D2C Town · Home",
+      tab: "Live Agent Town",
+      role: "For the Whole Team",
+      title: "Multi-Agent Workspace & Live Town Feed",
+      url: "D2C Town → Live Agent Operations",
       img: "assets/shots/town.webp",
-      pain: "Creative, media buying, landing pages, retention, and inventory operate in silos — causing silent leaks between teams.",
+      pain: "Creative, media buying, Shopify inventory, and tracking live in silos — so ads keep spending on low-stock SKUs or broken pixels.",
       outcomes: [
-        "<b>Connects every function of a D2C brand into one shared workspace</b> so strategists, editors, buyers, and founders see the same truth.",
-        "<b>Specialists pass context automatically:</b> stockouts alert media buyers; winning hooks feed scriptwriters; ad promises check landing pages.",
-        "<b>Runs turnkey with a 1-command synthetic demo</b> or connects live in minutes."
+        "<b>Every specialist agent watches one part of the business</b> and posts concise, verified updates to one shared Town feed.",
+        "<b>Tracking health, 30-day profit after ads, and calls waiting</b> stay visible in a single top strip with zero tab-hopping.",
+        "<b>Runs both online (Cloudflare BYOC web app) and locally (native desktop app &amp; mobile PWA).</b>"
       ],
-      tech: "Unified local-first &amp; Cloudflare BYOC web/desktop/PWA console — live showcase at useaiblocks.com/d2c/founders."
+      tech: "Always-on scheduled syncs, cross-agent watchers, and local/cloud encrypted state."
+    },
+    {
+      tab: "Agent Command",
+      role: "For Ops & Engineering",
+      title: "Multi-Agent Command & Routing Plane",
+      url: "Control Plane → Agent Command",
+      img: "assets/shots/agent-os.webp",
+      pain: "Autonomous AI workflows fail silently when agents overwrite each other, spam noisy Slack messages, or rack up runaway token bills.",
+      outcomes: [
+        "<b>Clean 3-stage pipeline:</b> 6 domain specialists gather facts → 1 Orchestrator ranks strictly by dollars at stake → 1 Comms Agent routes crisp role-scoped briefs.",
+        "<b>Hard autonomy controls per agent</b> (observe / ask / auto) ensure zero unapproved live ad-account mutations.",
+        "<b>Zero-LLM data plumbing</b> moves Meta, Shopify, and GA4 data in code so LLM spend goes strictly to creative &amp; reasoning."
+      ],
+      tech: "Multi-agent orchestrator, zero-LLM remote MCP connectors, and 1-tap Slack/WhatsApp approvals."
     }
   ];
 
-  const APP_CATS = [
-    { id: "all", label: "All Screens (14)" },
-    { id: "creative", label: "Creative & Video (3)" },
-    { id: "buyer", label: "Media Buyer & Meta (6)" },
-    { id: "founder", label: "Founder & CRO (2)" },
-    { id: "ops", label: "Ops, Approvals & Cloud (3)" }
-  ];
-
-  const appCatsEl = document.getElementById("app-cats");
+  const appTabsEl = document.getElementById("app-tabs");
   const scrImg = document.getElementById("scr-img");
   const scrUrl = document.getElementById("scr-url");
+  const scrCount = document.getElementById("scr-count");
   const scrProg = document.getElementById("scr-prog");
   const scrCard = document.getElementById("scr-card");
-  const scrStrip = document.getElementById("scr-strip");
-
-  let activeCat = "all";
-  let visibleScreens = SCREENS.slice();
   let scrIdx = 0;
 
-  function renderAppWorkbench() {
-    visibleScreens = activeCat === "all" ? SCREENS : SCREENS.filter(s => s.cat === activeCat);
-    if (scrIdx >= visibleScreens.length) scrIdx = 0;
-    const s = visibleScreens[scrIdx];
-
-    if (appCatsEl) {
-      appCatsEl.innerHTML = APP_CATS.map(c => `
-        <button class="pill-btn" role="tab" aria-pressed="${c.id === activeCat}" data-cat="${c.id}">${c.label}</button>
+  function renderScreen() {
+    const s = SCREENS[scrIdx];
+    if (appTabsEl) {
+      appTabsEl.innerHTML = SCREENS.map((item, i) => `
+        <button class="tab-btn" role="tab" aria-selected="${i === scrIdx}" data-i="${i}">${item.tab}</button>
       `).join("");
-      appCatsEl.querySelectorAll("button").forEach(b => {
-        b.addEventListener("click", () => {
-          activeCat = b.dataset.cat;
-          scrIdx = 0;
-          renderAppWorkbench();
-        });
+      appTabsEl.querySelectorAll("button").forEach(b => {
+        b.addEventListener("click", () => { scrIdx = Number(b.dataset.i); renderScreen(); });
       });
     }
-
     if (scrImg) {
       scrImg.style.opacity = "0.35";
       scrImg.src = s.img;
-      scrImg.alt = s.title + " — AI Blocks D2C Town";
+      scrImg.alt = s.title;
       scrImg.onload = () => { scrImg.style.opacity = "1"; };
       setTimeout(() => { scrImg.style.opacity = "1"; }, 180);
     }
-    if (scrUrl) scrUrl.textContent = `${s.url}  (${scrIdx + 1} / ${visibleScreens.length})`;
-    if (scrProg) scrProg.style.width = (((scrIdx + 1) / visibleScreens.length) * 100) + "%";
-
+    if (scrUrl) scrUrl.textContent = s.url;
+    if (scrCount) scrCount.textContent = `${scrIdx + 1} / ${SCREENS.length}`;
+    if (scrProg) scrProg.style.width = (((scrIdx + 1) / SCREENS.length) * 100) + "%";
     if (scrCard) {
       scrCard.innerHTML = `
-        <span class="tag tag-go">For: ${s.catLabel}</span>
+        <span class="tag tag-go">${s.role}</span>
         <h3>${s.title}</h3>
-        <p class="scr-pain"><b>Bottleneck removed:</b> ${s.pain}</p>
+        <p class="scr-pain"><b>The bottleneck:</b> ${s.pain}</p>
         <ul class="scr-outcomes">${s.outcomes.map(o => `<li>${o}</li>`).join("")}</ul>
-        <p class="scr-tech"><b>How it works:</b> ${s.tech}</p>
+        <p class="scr-tech"><b>Under the hood:</b> ${s.tech}</p>
         <span class="dlg-arrow" aria-hidden="true">▼</span>
       `;
     }
-
-    if (scrStrip) {
-      scrStrip.innerHTML = visibleScreens.map((item, i) => `
-        <button type="button" class="scr-pill ${i === scrIdx ? "on" : ""}" data-i="${i}">${item.title.split("—")[0].split("(")[0].trim()}</button>
-      `).join("");
-      scrStrip.querySelectorAll("button").forEach(b => {
-        b.addEventListener("click", () => {
-          scrIdx = Number(b.dataset.i);
-          renderAppWorkbench();
-        });
-      });
-    }
   }
+  document.getElementById("scr-prev")?.addEventListener("click", () => { scrIdx = (scrIdx - 1 + SCREENS.length) % SCREENS.length; renderScreen(); });
+  document.getElementById("scr-next")?.addEventListener("click", () => { scrIdx = (scrIdx + 1) % SCREENS.length; renderScreen(); });
+  renderScreen();
 
-  document.getElementById("scr-prev")?.addEventListener("click", () => {
-    scrIdx = (scrIdx - 1 + visibleScreens.length) % visibleScreens.length;
-    renderAppWorkbench();
-  });
-  document.getElementById("scr-next")?.addEventListener("click", () => {
-    scrIdx = (scrIdx + 1) % visibleScreens.length;
-    renderAppWorkbench();
-  });
-  renderAppWorkbench();
-
-  /* ---------- 7. SECTION 4: WHO IT HELPS (Party Switcher) ---------- */
-  const ROLES = [
+  /* ---------- 5. SECTION 2: MEET THE SPECIALIST AGENTS (with Real HD Sprites) ---------- */
+  const AGENTS = [
     {
-      name: "Creative Strategist & Editor",
-      sub: "Hooks, scripts, overlays & variations",
-      headline: "Turn winning ad DNA into ready-to-shoot variations in minutes, not days.",
-      summary: "Built specifically to sit side-by-side with strategists and video editors — eliminating blank-page research, manual Ad Library tearing, and endless revision loops.",
-      outcomes: [
-        { title: "Know WHY winners won", text: "Every video is broken into timestamped beats (hook, problem, reveal, proof, offer, CTA) so editors replicate winning structures instead of guessing." },
-        { title: "18 ready-to-test ideas on tap", text: "Pull fresh angles grounded in real buyer reviews, account lift data, and landing page routing — exported to Google Docs in 1 click." },
-        { title: "Rapid script, overlay & video variations", text: "Spin new 3-second hook variants, on-screen text overlays, static layouts, and 6-stage AI video prototypes without losing brand voice." },
-        { title: "Editor feedback becomes permanent memory", text: "When a strategist or editor corrects a line or visual detail, the system saves that lesson as a brand rule so future outputs stay sharp." }
-      ]
+      name: "Creative & Video Producer",
+      short: "Video, scripts, overlays & variations",
+      sprite: "assets/sprites/painter.png",
+      quote: "“Give me your top 3 winners or raw buyer reviews — I'll hand your editors 12 fresh 3-second hooks, scripts, text overlays, static variations, and 6-stage video prototypes.”",
+      owns: "Turns historical winner DNA and verified customer reviews into shoot-ready video scripts, on-screen overlay copy, static ad variations, and AI video/avatar prototypes.",
+      helps: "Strategists & editors stop staring at blank docs; 1-click Google Docs briefs and feedback memory turn every editor correction into a permanent brand rule.",
+      tools: "Claude · Gemini Video/Vision · 6-Stage Video Pipeline · Static Renderer · Google Docs",
+      handsTo: ["Brand Brain Guardrail", "Meta Media Buyer"]
     },
     {
-      name: "Meta Media Buyer",
-      sub: "Testing, scaling & real POAS",
-      headline: "Cut bleeders on Day 3–7, test creatives pre-spend, and scale on real profit.",
-      summary: "Designed by someone who has personally run 1,000+ Meta campaigns — removing spreadsheet reconciliation and noisy attribution guesswork.",
-      outcomes: [
-        { title: "Pre-spend creative filtering", text: "Score uploaded videos and concepts against historical account winners/burners before putting $1 of spend behind them." },
-        { title: "Early Signals on fresh ads", text: "Spot statistical Day 3–7 predictors of Day 14–28 profit so you kill fatigued concepts fast and feed winners early." },
-        { title: "Train Meta on profit, not vanity ROAS", text: "Profit CAPI sends real confirmed order gross profit back to Meta while leaving the store's native Purchase event untouched." },
-        { title: "Clean launches & 1-tap moves", text: "Budget response curves, kill/scale queues, Value Rules, and Launch Studio keep high-velocity testing error-free." }
-      ]
+      name: "Meta Ad Library & Research Scout",
+      short: "Blind video tagging & competitor intel",
+      sprite: "assets/sprites/scout.png",
+      quote: "“I watch every video ad without seeing its ROAS first — tagging hooks, pacing, offers, and script beats cleanly so hindsight never biases your creative research.”",
+      owns: "Ingests Meta Ad Library & account creative history, deduplicates every copy/carousel variant, and breaks videos into timestamped beats (hook, problem, reveal, proof, offer, CTA).",
+      helps: "Shows strategists *which* exact visual elements, hooks, and offers actually drive ROAS lift across thousands of dollars in historical spend.",
+      tools: "Meta Ad Library · Meta Graph API · Blind Gemini Multimodal Tagging · Element Regressions",
+      handsTo: ["Creative & Video Producer", "Early Signals Oracle"]
     },
     {
-      name: "Founder & Head of Growth",
-      sub: "True margin, LTV & calm mornings",
-      headline: "Know by 9am whether yesterday made real net profit — and where leaks hide.",
-      summary: "One calm, reconciled picture of the entire business so leadership makes high-leverage calls in two minutes instead of chasing five conflicting dashboards.",
-      outcomes: [
-        { title: "Real contribution profit daily", text: "Store revenue minus Meta/Google spend, COGS, shipping, payment fees, and refunds — zero inflated platform claims." },
-        { title: "Catch silent margin leaks early", text: "Automatically flags ads running on low-stock SKUs, landing pages contradicting ad offers, or rising refund cohorts." },
-        { title: "Supplement-safe compliance gates", text: "Brand Brain checks every claim before launch so aggressive ad variations never put a 9-figure ad account at risk." },
-        { title: "Own your data & infrastructure", text: "Runs locally or inside your own Cloudflare account with encrypted token vaults — zero vendor lock-in." }
-      ]
+      name: "Meta Media Buyer & Launcher",
+      short: "Testing, kill/scale, POAS & launches",
+      sprite: "assets/sprites/adbuyer.png",
+      quote: "“I watch live spend every 2 hours, stage clean paused launches straight from Google Drive, and rank every move by real gross profit — never vanity ROAS.”",
+      owns: "Audits Meta campaigns, ad sets, and creatives against break-even POAS; builds budget-scaling curves, Value Rules, kill/scale queues, and pre-checked Launch Studio tickets.",
+      helps: "Media buyers eliminate manual Ads Manager setup errors, scale along proven diminishing-returns curves, and optimize Meta on profit via Profit CAPI.",
+      tools: "Meta Marketing API · Meta MCP · Profit CAPI Worker · Budget Response Curves",
+      handsTo: ["Coordinator Agent", "Early Signals Oracle"]
     },
     {
-      name: "Engineering & Ops Team",
-      sub: "Reliability, cost control & speed",
-      headline: "Production-grade AI engineering: deterministic math, evals, and tiny token bills.",
-      summary: "Built to hold up under real production load — combining clean software engineering with practical LLM orchestration.",
-      outcomes: [
-        { title: "Zero-LLM data plumbing", text: "Direct Python MCP & API connectors pull Meta, Shopify, Klaviyo, and GA4 data at $0 LLM token cost." },
-        { title: "No math inside the LLM", text: "Every KPI, cohort, elasticity curve, and backtest is computed deterministically in code — zero hallucinated numbers." },
-        { title: "Built-in evals & failover", text: "Walk-forward backtests, multi-model pass^k consistency checks, bias audits, and automatic cross-provider failover." },
-        { title: "Reversible guarded writes", text: "Hard PreToolUse safety locks, draft-only messaging, human approval queues, and hash-chained audit undo trails." }
-      ]
+      name: "Simulator & Early Signals Oracle",
+      short: "Pre-spend scoring & Day 3–7 calls",
+      sprite: "assets/sprites/oracle.png",
+      quote: "“Before you spend $10K testing a new cut, I map it against every past winner and burner — then flag Day 3–7 early winners before fatigue hits.”",
+      owns: "Runs the Pre-Spend Creative Vector Simulator and cross-validated Early Signals engine to predict 14–28 day ROAS/POAS from early thumbstop, watch depth, CTR, and ATC cost.",
+      helps: "Protects testing budgets at high daily spend by filtering lookalike losers pre-spend and surfacing breakout creatives days earlier.",
+      tools: "Python / NumPy · 30-Day Walk-Forward Backtests · 5-Fold CV Early-Signal Models",
+      handsTo: ["Meta Media Buyer", "Creative & Video Producer"]
+    },
+    {
+      name: "Brand Brain & Claim Guardrail",
+      short: "Fact-checking & supplement compliance",
+      sprite: "assets/sprites/librarian.png",
+      quote: "“In supplements, one unapproved medical claim or mismatched landing-page offer risks a $3M/mo ad account. Nothing gets past me unchecked.”",
+      owns: "Maintains the brand's canonical facts, approved claims, banned phrases, offers, and tone — fact-checking every script, overlay, static ad, landing page, and email before launch.",
+      helps: "Lets creative teams push aggressive direct-response hooks at high velocity without triggering Meta policy bans or contradictory offers.",
+      tools: "Grounded Brand Brain · Compliance Linter · Cross-Channel Coherence Loop",
+      handsTo: ["Creative & Video Producer", "Coordinator Agent"]
+    },
+    {
+      name: "Shopify & Profit Specialist",
+      short: "Orders, COGS, repeat cohorts & stock",
+      sprite: "assets/sprites/keeper.png",
+      quote: "“Meta says you made $40K yesterday. Shopify + COGS + refunds say you kept $11.4K — and your hero SKU has 4 days of stock left.”",
+      owns: "Reconciles Shopify orders, COGS, shipping, refunds, 30/60/90-day repeat buyer cohorts, and SKU inventory levels at $0 LLM cost.",
+      helps: "Prevents paid media from scaling low-margin promos or out-of-stock SKUs and gives leadership an exact 9am contribution-profit number.",
+      tools: "Shopify API / MCP · DuckDB Warehouse · Klaviyo Drafts · Inventory Watchers",
+      handsTo: ["Meta Media Buyer", "Coordinator Agent"]
+    },
+    {
+      name: "Coordinator & Comms Agent",
+      short: "Ranks by $ at stake & 1-tap approvals",
+      sprite: "assets/sprites/mayor.png",
+      quote: "“Six specialists find 40 things overnight. I cross-check conflicts, rank strictly by dollars at stake, and send your team one calm 9am list with 1-tap Slack approvals.”",
+      owns: "Synthesizes findings across all specialist agents, resolves cross-channel conflicts, enforces hard safety locks, and delivers role-scoped briefs with reversible audit undo.",
+      helps: "Eliminates alert fatigue — strategists, editors, buyers, and founders see only the high-leverage calls that need their yes or no.",
+      tools: "Orchestrator · 1-Tap Slack & WhatsApp Webhooks · Hash-Chained Audit Undo",
+      handsTo: ["Your Strategists, Editors & Media Buyers"]
     }
   ];
 
   const partyListEl = document.getElementById("party-list");
   const partyCardEl = document.getElementById("party-card");
-  let activeRole = 0;
+  let activeAgent = 0;
 
-  function renderParty() {
+  function renderAgent() {
     if (!partyListEl || !partyCardEl) return;
-    partyListEl.innerHTML = ROLES.map((r, i) => `
-      <button class="pm" role="tab" aria-selected="${i === activeRole}" data-r="${i}">
-        <b>${r.name}</b>
-        <span>${r.sub}</span>
+    partyListEl.innerHTML = AGENTS.map((a, i) => `
+      <button class="agent-btn" role="tab" aria-selected="${i === activeAgent}" data-a="${i}">
+        <img src="${a.sprite}" alt="" />
+        <div>
+          <b>${a.name}</b>
+          <span>${a.short}</span>
+        </div>
       </button>
     `).join("");
 
-    const r = ROLES[activeRole];
+    const a = AGENTS[activeAgent];
     partyCardEl.innerHTML = `
-      <div>
-        <h3>${r.headline}</h3>
-        <p class="party-role">${r.name} · ${r.sub}</p>
+      <div class="agent-hero">
+        <div class="agent-portrait"><img src="${a.sprite}" alt="${a.name}" /></div>
+        <div>
+          <h3>${a.name}</h3>
+          <p class="agent-role">${a.short}</p>
+        </div>
       </div>
-      <p style="margin:0;color:var(--ink2);font-size:16px;">${r.summary}</p>
-      <div class="party-outcomes">
-        ${r.outcomes.map(o => `
-          <div class="po-box">
-            <b>${o.title}</b>
-            <p>${o.text}</p>
-          </div>
-        `).join("")}
+      <p class="agent-say">${a.quote}</p>
+      <div class="agent-grid">
+        <div class="ag-box">
+          <small>What It Owns</small>
+          <p>${a.owns}</p>
+        </div>
+        <div class="ag-box">
+          <small>How It Helps Your Team</small>
+          <p>${a.helps}</p>
+        </div>
+      </div>
+      <div class="ag-box">
+        <small>APIs, LLMs &amp; Engines</small>
+        <p>${a.tools}</p>
+      </div>
+      <div class="agent-talks">
+        <b>Hands off to →</b>
+        ${a.handsTo.map(h => `<span class="tag tag-go">${h}</span>`).join("")}
       </div>
     `;
 
     partyListEl.querySelectorAll("button").forEach(b => {
-      b.addEventListener("click", () => {
-        activeRole = Number(b.dataset.r);
-        renderParty();
-      });
+      b.addEventListener("click", () => { activeAgent = Number(b.dataset.a); renderAgent(); });
     });
   }
-  renderParty();
+  renderAgent();
 
-  /* ---------- 8. SECTION 6: $3M/MO SUPPLEMENT SCENARIOS + 24-HOUR CLOCK ---------- */
+  /* ---------- 6. SECTION 3: LIVE MULTI-AGENT HANDOFF SIMULATOR ---------- */
   const SCENARIOS = [
     {
-      tab: "Fatigued Hero Video at $100K/day",
+      tab: "Fatiguing Hero Video",
       title: "Replacing a fatiguing $30K/day supplement video before CPA spikes",
-      impact: "Saves $15K–$40K/week in wasted decay spend while keeping winning angles scaling.",
-      steps: [
-        { num: "01 · Detect", title: "Early Decay Spotted", text: "Intraday watcher + frequency/thumbstop slope catches fatigue 48–72h before blended CPA blows past target." },
-        { num: "02 · Deconstruct", title: "Winning Beats Extracted", text: "Multimodal analyzer pulls the hero video's exact timestamped hook, problem framing, overlay text, and proof beat." },
-        { num: "03 · Generate", title: "10 Hook & Overlay Variants", text: "Creative Studio generates 10 fresh 3-second hooks, script variations, and editor briefs checked against supplement compliance rules." },
-        { num: "04 · Approve & Launch", title: "1-Tap Handoff", text: "Strategist reviews the Google Doc brief, drops finished edits into Launch Studio, and buyer approves launch in 1 tap." }
-      ]
+      messages: [
+        { who: "Early Signals Oracle", sprite: "assets/sprites/oracle.png", route: "Oracle → Ad Library Scout", text: "<strong>Fatigue warning:</strong> Hero UGC video #412 dropped thumbstop from 34% → 21% over 72h while frequency hit 3.4. Forecast CPA crosses target in 2 days." },
+        { who: "Ad Library Scout", sprite: "assets/sprites/scout.png", route: "Scout → Creative Producer", text: "Extracted winning DNA from #412: <strong>0–3s split-screen fatigue hook</strong>, 4–9s clinical ingredient overlay, 12s social-proof cut, and bundle-save CTA." },
+        { who: "Creative & Video Producer", sprite: "assets/sprites/painter.png", route: "Producer → Brand Brain", text: "Generated <strong>10 new 3-second hook variations, updated overlay text, and 3 fresh scripts</strong> preserving the winning 4–18s body — packaged into a Google Doc brief for your editors." },
+        { who: "Brand Brain Guardrail", sprite: "assets/sprites/librarian.png", route: "Brand Brain → Coordinator", text: "Checked all 10 hooks &amp; overlays: <strong>rewrote 2 borderline health-claim phrases</strong> into compliant structure/function copy. Zero banned claims remaining." }
+      ],
+      ticket: {
+        label: "1-Tap Approval Ready · Sent to Strategist & Buyer",
+        title: "Approve 10 Hook & Overlay Variations + Editor Brief",
+        rows: [
+          ["Projected waste avoided", "$18K–$35K / wk"],
+          ["Deliverable ready", "Google Doc + 3 Scripts + Overlays"],
+          ["Compliance check", "10/10 Passed ✓"],
+          ["Launch mode", "Paused ABO test on approval"]
+        ],
+        approvedMsg: "Approved! Editor Google Doc shared & Launch Studio pre-loaded (audit logged)."
+      }
     },
     {
-      tab: "Weekly Script & Video Sprint",
-      title: "Powering strategists & editors to ship 3x more winning creative tests/week",
-      impact: "Cuts research-to-brief turnaround from 2 days to 15 minutes with higher creative hit rates.",
-      steps: [
-        { num: "01 · Mine Proof", title: "Reviews + Ad Library", text: "Ingests verified customer reviews (exact buyer phrasing) alongside Meta Ad Library & account-wide creative lift data." },
-        { num: "02 · Ideate", title: "18 Ranked Concepts", text: "Generates 18 distinct concepts across formats (UGC, founder, explainer, static comparison) matched to proven landing pages." },
-        { num: "03 · Prototype", title: "Scripts, Overlays & AI Video", text: "Outputs beat-by-beat scripts, on-screen text overlays, static mockups, and 6-stage AI video prototypes for fast alignment." },
-        { num: "04 · Compound", title: "Feedback Memory", text: "Every strategist or editor tweak becomes a stored brand lesson — making next week's first draft even closer to shoot-ready." }
-      ]
+      tab: "Weekly Creative & Video Sprint",
+      title: "Powering strategists & editors to ship 3x more variations per week",
+      messages: [
+        { who: "Ad Library Scout", sprite: "assets/sprites/scout.png", route: "Scout → Creative Producer", text: "Mined <strong>480 verified 5-star Shopify reviews + Meta Ad Library trends</strong>: buyers keep mentioning 'afternoon crash without jitters' — an angle only 4% of current spend tests." },
+        { who: "Creative & Video Producer", sprite: "assets/sprites/painter.png", route: "Producer → Simulator", text: "Drafted <strong>18 diverse test concepts</strong> (UGC hooks, founder explainer, static comparison overlays, and 6-stage AI video prototypes) using buyers' exact words." },
+        { who: "Creative Simulator", sprite: "assets/sprites/oracle.png", route: "Simulator → Brand Brain", text: "Scored all 18 concepts pre-spend against account history: <strong>top 6 concepts match high-hold-up winner clusters</strong>; flagged 4 lookalike overlaps to drop." },
+        { who: "Coordinator Agent", sprite: "assets/sprites/mayor.png", route: "Coordinator → Strategist", text: "Ranked top 6 concepts by expected margin upside and attached matching advertorial landing pages + editor shot lists." }
+      ],
+      ticket: {
+        label: "Weekly Sprint Packet · Ready for Editors",
+        title: "Queue Top 6 Pre-Scored Video & Static Variations",
+        rows: [
+          ["Brief turnaround", "2 days → 12 mins"],
+          ["Pre-spend filter", "6 high-upside / 4 overlaps cut"],
+          ["Assets prepared", "Scripts · Overlays · AI Video Prototypes"],
+          ["Landing page scent", "Matched & verified ✓"]
+        ],
+        approvedMsg: "Queued! Top 6 briefs pushed to editors & Creative Studio backlog updated."
+      }
     },
     {
-      tab: "Pre-Spend Creative Filter",
-      title: "Scoring new video concepts before putting budget behind them",
-      impact: "Focuses testing budget on high-upside variations instead of funding lookalike losers.",
-      steps: [
-        { num: "01 · Upload", title: "Drop Raw Cut or Script", text: "Editor or strategist uploads a finished cut or draft script before scheduling it into a testing campaign." },
-        { num: "02 · Simulate", title: "Map Against Account History", text: "Creative Vector Simulator compares its hook, pacing, visuals, and copy against every past winner and burner in the account." },
-        { num: "03 · Check Risk", title: "Claim & Coherence Scan", text: "Brand Brain verifies supplement wording, pricing, and landing-page offer match so zero avoidable rejections occur." },
-        { num: "04 · Prioritize", title: "Ranked Test Queue", text: "Top-scoring variations get priority testing budget; weak overlaps get rewritten before spending $1." }
-      ]
+      tab: "Day-3 Early Kill / Scale",
+      title: "Cutting losers on Day 4 and scaling a breakout ad before budget leaks",
+      messages: [
+        { who: "Shopify & Profit Specialist", sprite: "assets/sprites/keeper.png", route: "Shopify → Media Buyer", text: "Reconciled yesterday's real orders, COGS &amp; shipping: <strong>break-even ROAS is 1.82x</strong>. Bundle offer drives +38% higher first-order gross profit." },
+        { who: "Early Signals Oracle", sprite: "assets/sprites/oracle.png", route: "Oracle → Media Buyer", text: "<strong>Day-4 Early Signals complete:</strong> Ad #884 (new overlay hook) is top-quartile on hold rate + ATC cost (91% probability of >2.4x POAS). 3 sibling tests are bottom-decile." },
+        { who: "Meta Media Buyer", sprite: "assets/sprites/adbuyer.png", route: "Buyer → Coordinator", text: "Checked budget response curve: ASC Prospecting has <strong>+$8,500/day profitable headroom</strong> before marginal returns dip. Drafted pauses on the 3 bleeders." },
+        { who: "Coordinator Agent", sprite: "assets/sprites/mayor.png", route: "Coordinator → Slack", text: "Verified pixel health (96/100) and SKU stock (>28 days cover). Bundled into one 1-tap Slack approval card." }
+      ],
+      ticket: {
+        label: "1-Tap Slack / Console Ticket",
+        title: "Pause 3 Bleeders + Graduate Winner #884 (+$8.5K/d)",
+        rows: [
+          ["Daily waste cut", "$2,400 / day"],
+          ["Winner confidence", "91% Early-Signal score"],
+          ["Tracking & stock guard", "96/100 Pixel · 28d Stock ✓"],
+          ["Rollback", "1-click audit undo"]
+        ],
+        approvedMsg: "Executed via guarded Meta API! 3 bleeders paused & #884 promoted (undo ready)."
+      }
     },
     {
-      tab: "Supplement Claim Guardrail",
-      title: "Moving fast on direct-response copy without risking Meta ad account bans",
-      impact: "Protects a $3M/mo ad account from policy rejections while preserving direct-response punch.",
-      steps: [
-        { num: "01 · Ground", title: "Approved Claim Library", text: "Brand Brain stores compliant structure/function phrasing, ingredient facts, clinical citations, and strict banned terms." },
-        { num: "02 · Rewrite", title: "Compliant Punchy Hooks", text: "AI copywriters draft high-converting direct-response hooks and overlays using verified customer language — never invented claims." },
-        { num: "03 · Gate", title: "Automated Policy Lint", text: "Every script, static overlay, and landing page passes automated compliance checks before reaching Launch Studio." },
-        { num: "04 · Audit", title: "Traceable Evidence", text: "Every approved asset logs which verified facts and reviewers signed off." }
-      ]
-    },
-    {
-      tab: "Profit-Optimized Meta Scaling",
-      title: "Shifting Meta from top-line ROAS to real first-order + LTV profit",
-      impact: "Steers $3M/mo spend toward high-margin bundles and repeat-friendly buyers.",
-      steps: [
-        { num: "01 · Compute", title: "Real Order Gross Profit", text: "Shopify webhook calculates exact net order profit after COGS, discounts, shipping, and fulfillment costs." },
-        { num: "02 · Signal", title: "Profit CAPI to Meta", text: "Cloudflare Edge Worker fires <code>AIB_GrossProfit</code> &amp; <code>AIB_GrossProfit_NewCustomer</code> without altering native Purchase events." },
-        { num: "03 · Measure", title: "POAS & Early Signals", text: "Buyers judge every ad on Day 3–7 early profit predictors and true 30/60/90-day cohort payback." },
-        { num: "04 · Scale", title: "Budget Response Curves", text: "Campaign budgets scale along verified marginal-profit curves with 1-tap Slack/WhatsApp approvals." }
-      ]
+      tab: "Low-Stock & Offer Leak",
+      title: "Stopping $14K/day of Meta spend from hitting a nearly sold-out SKU",
+      messages: [
+        { who: "Shopify & Profit Specialist", sprite: "assets/sprites/keeper.png", route: "Shopify → Watchdog", text: "<strong>Inventory alert:</strong> Hero 60-day supplement tub just dropped to <strong>3.8 days of stock</strong> at current velocity; next batch arrives in 11 days." },
+        { who: "Meta Media Buyer", sprite: "assets/sprites/adbuyer.png", route: "Buyer → Brand Brain", text: "Found <strong>6 active ad sets ($14,200/day)</strong> sending cold traffic directly to that SKU's PDP." },
+        { who: "Brand Brain Guardrail", sprite: "assets/sprites/librarian.png", route: "Brand Brain → Creative Producer", text: "Identified in-stock 30-day starter pack + subscription bundle with 45 days inventory and verified offer parity on PDP." },
+        { who: "Coordinator Agent", sprite: "assets/sprites/mayor.png", route: "Coordinator → Buyer & Founder", text: "Drafted throttle on 60-day SKU ad sets and redirected budget to in-stock starter bundle creatives — waiting for 1-tap sign-off." }
+      ],
+      ticket: {
+        label: "Urgent Leak Guard · P0 Priority",
+        title: "Shift $14.2K/d from Low-Stock SKU → In-Stock Bundle",
+        rows: [
+          ["Stockout prevented", "7 days before replenishment"],
+          ["Spend protected", "$14,200 / day"],
+          ["Offer/LP coherence", "Verified match ✓"],
+          ["Human control", "Waits for your tap"]
+        ],
+        approvedMsg: "Confirmed! Ad sets throttled and in-stock bundle creatives activated cleanly."
+      }
     }
   ];
 
-  const scenTabsEl = document.getElementById("scenario-tabs");
-  const scenPanelEl = document.getElementById("scenario-panel");
+  const scenTabsEl = document.getElementById("scen-tabs");
+  const hTitleEl = document.getElementById("h-title");
+  const msgListEl = document.getElementById("msg-list");
+  const ticketBoxEl = document.getElementById("ticket-box");
   let activeScen = 0;
+  let timers = [];
 
-  function renderScenario() {
-    if (!scenTabsEl || !scenPanelEl) return;
-    scenTabsEl.innerHTML = SCENARIOS.map((s, i) => `
-      <button class="quest" role="tab" aria-selected="${i === activeScen}" data-s="${i}">${s.tab}</button>
-    `).join("");
+  function clearTimers() { timers.forEach(t => clearTimeout(t)); timers = []; }
 
+  function playScenario() {
+    clearTimers();
     const s = SCENARIOS[activeScen];
-    scenPanelEl.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px;">
-        <h3 style="font-size:24px;">${s.title}</h3>
-        <span class="tag tag-ok">${s.impact}</span>
-      </div>
-      <div class="scenario-steps">
-        ${s.steps.map(st => `
-          <div class="step-card">
-            <span class="step-num">${st.num}</span>
-            <h4>${st.title}</h4>
-            <p>${st.text}</p>
-          </div>
-        `).join("")}
-      </div>
-      <span class="dlg-arrow" aria-hidden="true">▼</span>
-    `;
 
-    scenTabsEl.querySelectorAll("button").forEach(b => {
-      b.addEventListener("click", () => {
-        activeScen = Number(b.dataset.s);
-        renderScenario();
+    if (scenTabsEl) {
+      scenTabsEl.innerHTML = SCENARIOS.map((item, i) => `
+        <button class="scen-btn" role="tab" aria-selected="${i === activeScen}" data-s="${i}">${item.tab}</button>
+      `).join("");
+      scenTabsEl.querySelectorAll("button").forEach(b => {
+        b.addEventListener("click", () => { activeScen = Number(b.dataset.s); playScenario(); });
       });
-    });
-  }
-  renderScenario();
-
-  /* 24-Hour Automated Loop Slider */
-  const CLOCK_STOPS = [
-    { time: "00:30", title: "Yesterday Settles — Every Number Reconciled", text: "Zero-LLM sync pulls final Shopify orders, Meta spend, refunds, COGS, and shipping into one warehouse. Nothing is guessed; yesterday locks only when all checks pass." },
-    { time: "06:00", title: "Blind Video Tagging & Early-Signal Scoring", text: "New Meta ads are decomposed into visual tags and script beats; Oracle scores Day 3–7 early signals and flags creatives nearing fatigue." },
-    { time: "09:00", title: "Morning Brief Lands — 2-Minute Team Review", text: "True yesterday contribution profit, Day-3 winner/loser flags, fatigued creative replacements, and 1-tap Slack/WhatsApp approval cards arrive ready for the team." },
-    { time: "13:00", title: "Intraday Pacing & Stockout Watch", text: "Every 2 hours, watchers check live spend vs. conversion pace and hero SKU stock levels so budget never keeps pouring into broken links or sold-out products." },
-    { time: "17:00", title: "Next-Day Creative Batch & Editor Briefs", text: "Creative Studio replenishes tested concepts with fresh hook/overlay variations, static layouts, and 1-click Google Docs briefs checked against Brand Brain." },
-    { time: "22:00", title: "Profit CAPI & Spend Guardrails Active Overnight", text: "Cloudflare Profit CAPI streams real order gross profit back to Meta while deterministic safety locks protect budgets until morning." }
-  ];
-  const dcRange = document.getElementById("dc-range");
-  const dcTime = document.getElementById("dc-time");
-  const dcTitle = document.getElementById("dc-title");
-  const dcText = document.getElementById("dc-text");
-
-  function updateClock() {
-    if (!dcRange) return;
-    const c = CLOCK_STOPS[Number(dcRange.value)] || CLOCK_STOPS[2];
-    if (dcTime) dcTime.textContent = c.time;
-    if (dcTitle) dcTitle.textContent = c.title;
-    if (dcText) dcText.textContent = c.text;
-  }
-  dcRange?.addEventListener("input", updateClock);
-  updateClock();
-
-  /* ---------- 9. SECTION 7: ALL MAIN REPOS & SYSTEMS ---------- */
-  const REPOS = [
-    {
-      name: "AI Blocks D2C Town",
-      badge: "Public · Flagship",
-      badgeClass: "tag-ok",
-      desc: "Complete multi-agent operating system for D2C brands & agencies across Meta Ads, Creative Studio, 6-stage video, Landing/CRO, SEO/AEO, Retention, and Founder Profit.",
-      outcome: "Outcome: Turns 8 conflicting tools and hours of manual reporting into a 2-minute 9am profit brief, faster creative iteration, and guarded 1-tap ad launches.",
-      links: [
-        { label: "Live Showcase ↗", url: "https://useaiblocks.com/d2c/founders" },
-        { label: "GitHub Repo ↗", url: "https://github.com/KevCode-Absurd/ai-blocks-ecom-os" }
-      ]
-    },
-    {
-      name: "AI Blocks (useaiblocks.com)",
-      badge: "Public · Live Platform",
-      badgeClass: "tag-ok",
-      desc: "Free open library of ~5,500 curated AI skills, workflows, agents, and prompts with automated prompt-injection safety scanning, real before/after outputs, and a live public MCP server.",
-      outcome: "Outcome: Lets founders and marketing teams discover proven workflows and plug specialist AI playbooks straight into Claude, ChatGPT, or Cursor.",
-      links: [
-        { label: "Live Site ↗", url: "https://useaiblocks.com/" },
-        { label: "GitHub Repo ↗", url: "https://github.com/KevCode-Absurd/ai-building-blocks" }
-      ]
-    },
-    {
-      name: "Creative Engine",
-      badge: "Private · Production Build",
-      badgeClass: "tag-go",
-      desc: "Customer-research-to-creative production pipeline: cleans raw reviews into verified buyer quotes, writes audited Meta ad scripts, builds 12-frame PDP image templates, and captures editor feedback as permanent brand rules.",
-      outcome: "Outcome: Eliminates generic AI ad copy by grounding every hook, script, and image in buyers' exact words and verified product facts.",
-      links: [{ label: "Demo on Request", url: "#contact" }]
-    },
-    {
-      name: "Moonshot OS",
-      badge: "Private · Production Build",
-      badgeClass: "tag-go",
-      desc: "Vertical-first AI operations compiler (live on Gehna Fine Jewellery) routing simple tasks to deterministic code, screening to cheap models, and diagnosis to top models with automatic failover & reliability evals.",
-      outcome: "Outcome: Cuts recurring AI operating costs while locking every live action behind strict budget caps and human approval gates.",
-      links: [{ label: "Demo on Request", url: "#contact" }]
-    },
-    {
-      name: "Mercatura Client Starter",
-      badge: "Public Repo",
-      badgeClass: "",
-      desc: "Isolated per-brand D2C workspace for creative, CRO, and SEO production with hard per-channel spend caps (text, image, video) and pilot review gates.",
-      outcome: "Outcome: Gives agencies and brands predictable AI generation costs and clean human review gates before rendering full batches.",
-      links: [{ label: "GitHub Repo ↗", url: "https://github.com/KevCode-Absurd/mercatura-client-starter" }]
-    },
-    {
-      name: "ecomOS",
-      badge: "Public Repo",
-      badgeClass: "",
-      desc: "Grounded e-commerce intelligence engine that compiles 290+ real growth playbooks into traceable, condition-scoped decision cards that auto-update when underlying sources change.",
-      outcome: "Outcome: Replaces vague AI marketing advice with traceable, brand-specific playbooks tied to actual store conditions.",
-      links: [{ label: "GitHub Repo ↗", url: "https://github.com/KevCode-Absurd/ecomOS" }]
     }
-  ];
 
-  const reposGridEl = document.getElementById("repos-grid");
-  if (reposGridEl) {
-    reposGridEl.innerHTML = REPOS.map(r => `
-      <article class="repo-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <h3>${r.name}</h3>
-          <span class="tag ${r.badgeClass}">${r.badge}</span>
+    if (hTitleEl) hTitleEl.textContent = s.title;
+
+    if (msgListEl) {
+      msgListEl.innerHTML = s.messages.map((m, i) => `
+        <div class="msg" id="hmsg-${i}">
+          <div class="msg-av"><img src="${m.sprite}" alt="${m.who}" /></div>
+          <div>
+            <div class="msg-head">
+              <b>${m.who}</b>
+              <span class="msg-route">${m.route}</span>
+            </div>
+            <p class="msg-body">${m.text}</p>
+          </div>
         </div>
-        <p>${r.desc}</p>
-        <div class="repo-outcome">${r.outcome}</div>
-        <div class="repo-foot">
-          ${r.links.map(l => `<a class="btn btn-ghost btn-sm" href="${l.url}" ${l.url.startsWith("http") ? 'target="_blank" rel="noopener noreferrer"' : ""}>${l.label}</a>`).join("")}
+      `).join("");
+
+      s.messages.forEach((_, i) => {
+        const t = setTimeout(() => {
+          msgListEl.querySelectorAll(".msg").forEach(el => el.classList.remove("active"));
+          const el = document.getElementById("hmsg-" + i);
+          if (el) { el.classList.add("show", "active"); }
+        }, i * 320 + 60);
+        timers.push(t);
+      });
+    }
+
+    if (ticketBoxEl) {
+      const tk = s.ticket;
+      ticketBoxEl.innerHTML = `
+        <span class="tag tag-go">${tk.label}</span>
+        <h4>Human-in-the-Loop Ticket</h4>
+        <p class="ticket-title">${tk.title}</p>
+        <ul class="ticket-rows">
+          ${tk.rows.map(r => `<li><span>${r[0]}</span><b>${r[1]}</b></li>`).join("")}
+        </ul>
+        <div class="ticket-actions">
+          <button class="btn btn-go btn-sm" type="button" id="tk-approve">Approve ✓</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="tk-reject">Reject</button>
         </div>
-      </article>
-    `).join("");
+        <div class="ticket-status" id="tk-status"></div>
+      `;
+      const statusEl = document.getElementById("tk-status");
+      document.getElementById("tk-approve")?.addEventListener("click", () => {
+        if (statusEl) { statusEl.textContent = tk.approvedMsg; statusEl.classList.add("show"); }
+      });
+      document.getElementById("tk-reject")?.addEventListener("click", () => {
+        if (statusEl) { statusEl.textContent = "Rejected — zero changes made. Feedback saved to agent memory."; statusEl.classList.add("show"); }
+      });
+    }
   }
 
-  /* ---------- 10. SECTION 8: CAREER TIMELINE ---------- */
+  document.getElementById("h-replay")?.addEventListener("click", playScenario);
+  playScenario();
+
+  /* ---------- 7. SECTION 4: EXPERIENCE TIMELINE (AI FIRST, NO D2C CLIENT NAMES) ---------- */
   const TIMELINE = [
     {
-      role: "Founder & AI Systems Engineer",
-      org: "AI Blocks · AI Blocks D2C Town · Mercatura",
+      role: "Independent AI Systems Engineer (Meta Ads & E-Com Automation)",
+      org: "Production AI Apps, Agents & Creative Pipelines",
       date: "2026 – Present",
       points: [
-        "<b>Built and shipped AI Blocks D2C Town end-to-end</b> — covering Meta Ads POAS, Creative Studio, video script analysis, pre-spend creative simulation, Profit CAPI, Landing/CRO, retention drafts, and Cloudflare BYOC deployment on live D2C brands.",
-        "<b>Founded &amp; launched useaiblocks.com</b> (~5,500 curated AI workflows + public MCP server) and built standalone production pipelines (<i>Creative Engine</i> &amp; <i>Moonshot OS</i>)."
+        "<b>Built an end-to-end multi-agent D2C operating system</b> powering video generation, hook/script packs, text overlays, static variations, Meta Ad Library analysis, pre-spend creative simulation, Early Signals, Launch Studio, and Profit CAPI.",
+        "<b>Engineered a customer-research-to-creative pipeline</b> that mines verified buyer reviews into audited Meta ad scripts, 12-frame PDP image templates, and persistent brand rules learned from editor feedback.",
+        "<b>Shipped across cloud web apps (Cloudflare Workers + R2), native desktop, mobile PWA, and custom MCP servers</b> — moving Meta, Shopify, Klaviyo, and GA4 data in code at $0 LLM token cost."
       ]
     },
     {
-      role: "Technology Consulting Analyst (Data Products — AI Agent)",
-      org: "Accenture",
+      role: "Technology Consulting Analyst — C-Suite AI Agent",
+      org: "Accenture · Data Products",
       date: "May 2026 – Oct 2026",
       points: [
-        "<b>Part of a 30-member engineering &amp; consulting team</b> building a production AI agent delivering executive market insights across EMEA &amp; Americas.",
-        "<b>Owned stakeholder requirements and authored the complete end-to-end design document</b> for the entire AI agent engagement before leaving to build D2C AI systems full-time."
+        "<b>Built a production C-suite AI agent</b> delivering automated commercial and market insights to Accenture leadership across <b>EMEA and Americas</b>.",
+        "<b>Owned stakeholder requirements and authored the complete end-to-end system design document</b> before leaving to build D2C AI systems full-time."
       ]
     },
     {
       role: "Strategy & GTM Intern (Grade: A)",
-      org: "Ola Electric — Roadster Launch",
+      org: "Ola Electric · Roadster Launch",
       date: "Summer Internship",
       points: [
-        "<b>Allocated ₹1–2 Cr across 60+ creators</b> using a CPV &amp; engagement-driven data model.",
-        "<b>Built a 100-city tiered launch rollout</b> and centralized compliance tracking across 1,175+ stores."
+        "<b>Allocated ₹1–2 Cr across 60+ video creators</b> using a quantitative CPV and engagement data model.",
+        "<b>Rolled out a 100-city tiered launch framework</b> and centralized operational compliance tracking across <b>1,175+ stores</b>."
       ]
     },
     {
-      role: "Media Buyer & Meta Advertiser",
-      org: "Brandslane",
+      role: "Performance Marketer & Meta Media Buyer",
+      org: "D2C E-Commerce, Subscription & Growth Accounts",
       date: "Oct 2020 – May 2024",
       points: [
-        "<b>Managed 1,000+ Meta campaigns and ₹3 Cr+ in ad spend</b>, reaching 600M+ accounts and driving <b>$5M+ in client sales</b> across 10+ brands.",
-        "<b>Scaled Gehna 1,400% (₹5L → ₹80L/mo, AOV +62%)</b>, <b>Oceedee 700% (₹5L → ₹35L/mo, repeat rate 10% → 30%)</b>, and <b>SendMails +233% in 4 months</b>; architected Meta ads for <b>Save My Exams (15M+ MAU)</b>.",
-        "<b>Lifted ROAS 4x → 6x, website CVR +50%</b>, and cut CPLPV by 76%, Cost per ATC by 40%, and CPA by 60%+."
-      ]
-    },
-    {
-      role: "Founder & Growth Consultant",
-      org: "Xperuse · Peach Bucket (D2C) · AbsurdAI",
-      date: "2020 – 2024",
-      points: [
-        "<b>Generated ₹80L+ consulting revenue at 90%+ net margin</b> (Xperuse); grew a US Fintech startup from 0 to 30K+ organic search volume; freelanced as growth marketer for Flexiple.",
-        "<b>Operated Peach Bucket end-to-end</b> (sourcing → Meta ad testing → fulfillment) profitably at 15% net margin; built early AI lead-gen chatbots &amp; growth help desk (AbsurdAI)."
+        "<b>Managed 1,000+ Meta campaigns and ₹3 Cr+ in ad spend</b>, reaching <b>600M+ unique accounts</b> and driving <b>$5M+ in client revenue</b> (30,000+ orders, 12M+ site visits).",
+        "<b>Scaled a fine jewelry D2C brand 1,400% (₹5L → ₹80L/mo)</b> while lifting AOV +62% and monthly orders 13x (42 → 551/mo) through systematic creative &amp; offer testing.",
+        "<b>Scaled a women's apparel D2C brand 700% (₹5L → ₹35L/mo)</b> while tripling repeat buyer rate (10% → 30%) and lifting profit margins +10%.",
+        "<b>Doubled online sales for 10+ e-com brands in &lt;6 months</b> — lifting ROAS 4x → 6x, Shopify/store CVR +50%, and cutting CPLPV 76%, Cost per ATC 40%, and CPA &gt;60%.",
+        "<b>Architected Meta ads for a UK EdTech subscription platform (15M+ monthly users)</b>, scaled a SaaS product +233% in 4 months, and launched &amp; operated my own physical D2C store end-to-end at 15% net margin."
       ]
     }
   ];
@@ -940,6 +545,70 @@
         </div>
         <p class="tl-org">${t.org}</p>
         <ul>${t.points.map(p => `<li>${p}</li>`).join("")}</ul>
+      </article>
+    `).join("");
+  }
+
+  /* ---------- 8. SECTION 1: PUBLIC REPOSITORIES & SHIPPED FUNCTIONALITIES ---------- */
+  const REPOS = [
+    {
+      name: "D2C Ad & Operations OS",
+      badge: "Public Repo · Flagship",
+      badgeClass: "tag-ok",
+      desc: "Full-stack multi-agent app (Cloudflare BYOC web app, native desktop app, mobile PWA) built with Python, DuckDB, Claude, Gemini, Meta Marketing API, Meta CAPI, and Shopify MCP.",
+      bullets: [
+        "<b>Creative &amp; Video Studio:</b> 12-line 3s hook packs, 6-stage AI video pipeline (scripts, storyboards, avatars, clips), static variations, and 1-click Google Docs editor briefs.",
+        "<b>Meta Ad Library &amp; Forecasting:</b> Blind Gemini video beat-tagging, Pre-Spend Creative Vector Simulator (30-day walk-forward backtests), and Day 3–7 Early Signals.",
+        "<b>Guarded Execution &amp; Profit:</b> Drop-in Launch Studio (Drive → Meta), Brand Brain claim checks, Profit CAPI Worker, and 1-tap Slack/WhatsApp approvals."
+      ],
+      outcome: "End result: 3x faster creative &amp; video iteration, early kill/scale calls before CPA spikes, and zero-LLM daily API syncs.",
+      url: "https://github.com/KevCode-Absurd/ai-blocks-ecom-os",
+      cta: "Inspect Repo on GitHub ↗"
+    },
+    {
+      name: "Mercatura Client Starter",
+      badge: "Public Repo · TypeScript",
+      badgeClass: "tag-go",
+      desc: "Per-brand isolated TypeScript workspace for D2C ad creative, landing page CRO, and SEO workflows — engineered for predictable spend and fast human review.",
+      bullets: [
+        "<b>Hard Channel Budget Caps:</b> Enforces explicit per-brand caps across text, image, and video LLM/render APIs before batch jobs execute.",
+        "<b>Pilot Review Gates:</b> Generates small pilot batches for strategist/editor sign-off before scaling full variation runs.",
+        "<b>Clean Brand Isolation:</b> Keeps product truth, assets, prompts, and outputs cleanly separated per store."
+      ],
+      outcome: "End result: Predictable AI production costs with clean strategist sign-off gates before scaling creative volume.",
+      url: "https://github.com/KevCode-Absurd/mercatura-client-starter",
+      cta: "Inspect Repo on GitHub ↗"
+    },
+    {
+      name: "ecomOS Intelligence Engine",
+      badge: "Public Repo · Playbook RAG",
+      badgeClass: "",
+      desc: "Grounded e-commerce knowledge engine that compiles 290+ direct-response and growth playbooks into traceable, condition-scoped decision cards.",
+      bullets: [
+        "<b>Condition-Scoped Retrieval:</b> Surfaces only the tactics that match an account's real stage, margin structure, and funnel bottleneck.",
+        "<b>Source-Change Invalidation:</b> Automatically flags and refreshes derived guidance whenever underlying brand or market playbooks change.",
+        "<b>Evidence-Backed Outputs:</b> Links every recommendation back to its source rule so media buyers and strategists can verify the logic."
+      ],
+      outcome: "End result: Replaces generic LLM marketing advice with traceable, brand-specific execution playbooks.",
+      url: "https://github.com/KevCode-Absurd/ecomOS",
+      cta: "Inspect Repo on GitHub ↗"
+    }
+  ];
+
+  const reposGridEl = document.getElementById("repos-grid");
+  if (reposGridEl) {
+    reposGridEl.innerHTML = REPOS.map(r => `
+      <article class="repo-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <h3>${r.name}</h3>
+          <span class="tag ${r.badgeClass}">${r.badge}</span>
+        </div>
+        <p>${r.desc}</p>
+        <ul class="repo-bullets">${r.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
+        <div class="repo-outcome">${r.outcome}</div>
+        <div class="repo-foot">
+          <a class="btn btn-go btn-sm" href="${r.url}" target="_blank" rel="noopener noreferrer">${r.cta}</a>
+        </div>
       </article>
     `).join("");
   }
