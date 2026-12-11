@@ -648,12 +648,12 @@
 
   const REPOS = [
     {
-      name: "Mercatura Client Starter",
-      badge: "Public Repo",
+      name: "Mercatura — Customer-Voice Creative Workspace",
+      badge: "Public Repo · Customer-First Ads",
       badgeClass: "tag-go",
-      stack: ["TypeScript", "Node.js", "Claude", "Image/Video APIs"],
-      desc: "An isolated creative, landing-page CRO, and SEO workspace built so agencies and multi-brand teams can produce ad assets safely without runaway generation bills or messy cross-brand bleed.",
-      outcome: "How it helps the team: Gives creative directors explicit per-channel budget caps (text, image, video) and small pilot review gates so strategists and designers approve quality before scaling full batch runs.",
+      stack: ["TypeScript", "Node.js", "Claude", "Review & Ticket Mining", "Image/Video APIs"],
+      desc: "Built around one direct-response truth: your best ads are already written by your customers. Mercatura syncs reviews, support tickets, and post-purchase surveys (with PII redaction), extracts verified verbatim quotes — the exact words buyers used for the problem, what almost stopped them from buying, and the moment they realized it worked — and auto-tags them into ranked ad concepts, scripts, overlays, landing pages, and SEO.",
+      outcome: "How it helps strategists, editors & designers: Instead of inventing generic ad ideas from scratch, your team pulls tagged, evidence-backed concepts built straight from customers' exact sentences — complete with per-channel budget caps (text, image, video) and pilot review gates before scaling batch runs.",
       url: "https://github.com/KevCode-Absurd/mercatura-client-starter",
       cta: "Inspect on GitHub ↗"
     },
