@@ -316,8 +316,10 @@
         <p>${a.tools}</p>
       </div>
       <div class="agent-talks">
-        <b>Hands off to →</b>
-        ${a.handsTo.map(h => `<span class="tag tag-go">${h}</span>`).join("")}
+        <span class="agent-talks-label">Hands off to →</span>
+        <div class="agent-talks-pills">
+          ${a.handsTo.map(h => `<span class="tag tag-go">${h}</span>`).join("")}
+        </div>
       </div>
     `;
 
