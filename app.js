@@ -92,7 +92,7 @@
       title: "Pre-Spend Creative Vector Simulator",
       url: "Intelligence → Creative Simulator",
       img: "assets/shots/simulator.webp",
-      pain: "At $3M/mo spend, launching creative concepts that resemble past burners wastes tens of thousands before you catch the pattern.",
+      pain: "At high daily spend, launching creative concepts that resemble past burners wastes tens of thousands before you catch the pattern.",
       outcomes: [
         "<b>Separates evergreen winners from fast burners</b> across your historical creative universe and highlights hidden high-ROAS gems to scale next.",
         "<b>Maps new creative uploads against historical winners/losers pre-spend</b> and lets teams click 'Clone DNA → Studio' to spin fresh variations from top formats.",
@@ -106,7 +106,7 @@
       title: "Oracle Forecasts & Early Kill/Scale Signals",
       url: "Intelligence → Oracle Forecasts",
       img: "assets/shots/oracle.webp",
-      pain: "Waiting two weeks to judge a new ad bleeds budget on losers and delays scaling breakout winners at $100K/day.",
+      pain: "Waiting two weeks to judge a new ad bleeds budget on losers and delays scaling breakout winners at high daily spend.",
       outcomes: [
         "<b>Forecasts 7-, 14-, and 30-day spend, revenue, ROAS, and gross profit after ads</b> with explicit likely ranges per campaign.",
         "<b>Learns which Day 3–7 early metrics</b> (thumbstop, watch depth, CTR, ATC cost) actually predict Day 14–28 profit in your account.",
@@ -245,9 +245,9 @@
     },
     {
       name: "Brand Brain & Claim Guardrail",
-      short: "Fact-checking & supplement compliance",
+      short: "Fact-checking & claim compliance",
       sprite: "assets/sprites/librarian.png",
-      quote: "“In supplements, one unapproved medical claim or mismatched landing-page offer risks a $3M/mo ad account. Nothing gets past me unchecked.”",
+      quote: "“In strict ad categories, one unapproved claim or mismatched landing-page offer puts a high-spend ad account at risk. Nothing gets past me unchecked.”",
       owns: "Maintains the brand's canonical facts, approved claims, banned phrases, offers, and tone — fact-checking every script, overlay, static ad, landing page, and email before launch.",
       helps: "Lets creative teams push aggressive direct-response hooks at high velocity without triggering Meta policy bans or contradictory offers.",
       tools: "Grounded Brand Brain · Compliance Linter · Cross-Channel Coherence Loop",
@@ -606,7 +606,7 @@
         num: "06",
         who: "For the Brand & Leadership",
         title: "Brand Brain Claim Guardrails & True Daily Profit",
-        text: "In high-scrutiny categories like supplements, one unapproved health claim or mismatched landing-page offer puts a $3M/month ad account at risk. A shared Brand Brain checks every script, overlay, static ad, and landing page against verified product facts and banned phrases before launch. Every morning at 9am, Shopify orders, Meta spend, COGS, shipping, refunds, and SKU stock reconcile into one clear brief so leadership catches silent profit leaks immediately."
+        text: "In high-scrutiny ad categories, one unapproved claim or mismatched landing-page offer puts a high-spend ad account at risk. A shared Brand Brain checks every script, overlay, static ad, and landing page against verified product facts and banned phrases before launch. Every morning at 9am, Shopify orders, Meta spend, COGS, shipping, refunds, and SKU stock reconcile into one clear brief so leadership catches silent profit leaks immediately."
       }
     ]
   };
