@@ -650,6 +650,11 @@ h1, h2, h3 {
   .metrics-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
+  .bar-in { padding: 8px 14px; gap: 8px; }
+  .brand { gap: 7px; }
+  .brand-name { font-size: 15.5px; }
+  .bar-actions { gap: 7px; }
+  .bar-actions .btn-sm { font-size: 13px; padding: 6px 11px; }
   .agent-grid, .metrics-strip { grid-template-columns: 1fr; }
   .bar-actions .hide-sm { display: none; }
   .dlg { padding: 18px; }
