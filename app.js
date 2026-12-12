@@ -528,7 +528,7 @@
       org: "D2C E-Commerce, Subscription & Growth Accounts",
       date: "Oct 2020 – May 2024",
       points: [
-        "<b>Managed 1,000+ Meta campaigns and ₹3 Cr+ in ad spend</b>, reaching <b>600M+ unique accounts</b> and driving <b>$5M+ in client revenue</b> (30,000+ orders, 12M+ site visits).",
+        "<b>Launched &amp; managed 1,500+ Meta campaigns and ₹3 Cr+ in ad spend</b>, reaching <b>600M+ unique accounts</b> and driving <b>$8M+ in client revenue</b> (30,000+ orders, 12M+ site visits).",
         "<b>Scaled a fine jewelry D2C brand 1,400% (₹5L → ₹80L/mo)</b> while lifting AOV +62% and monthly orders 13x (42 → 551/mo) through systematic creative &amp; offer testing.",
         "<b>Scaled a women's apparel D2C brand 700% (₹5L → ₹35L/mo)</b> while tripling repeat buyer rate (10% → 30%) and lifting profit margins +10%.",
         "<b>Doubled online sales for 10+ e-com brands in &lt;6 months</b> — lifting ROAS 4x → 6x, Shopify/store CVR +50%, and cutting CPLPV 76%, Cost per ATC 40%, and CPA &gt;60%.",
